@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} · Склад{% endblock %}
+
+{% block content %}
+<style>
+    .warehouse-search-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .warehouse-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .warehouse-summary .metric-card strong {
+        font-size: 1.2rem;
+    }
+
+    .warehouse-helper {
+        margin: -2px 0 12px;
+        color: var(--muted);
+        font-size: 0.88rem;
+    }
+
+    @media (min-width: 1100px) {
+        .warehouse-pallets-panel {
+            max-height: calc(100vh - 280px);
+        }
+    }
+
+    @media (max-width: 820px) {
+        .warehouse-search-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="section-head">
+    <span class="eyebrow">Склад</span>
+    <h2>Пошук палет і прогноз залишку по відкритих замовленнях.</h2>
+    <p>Введіть <strong>IdNr</strong> або найменування сировини. Система підтягне друге поле і покаже, скільки ваги вже зарезервовано в замовленнях, але ще не списано.</p>
+</div>
+
+<section class="panel">
+    <h3>Пошук сировини</h3>
+    <p class="warehouse-helper">Пошук працює в обидва боки: можна почати з IdNr або з назви матеріалу.</p>
+
+    <form action="/warehouse" method="get">
+        <div class="warehouse-search-grid">
+            <div class="field">
+                <label for="warehouse-material-id">IdNr сировини</label>
+                <input
+                    id="warehouse-material-id"
+                    name="material_id"
+                    type="text"
+                    inputmode="numeric"
+                    list="warehouse-material-id-list"
+                    value="{{ search_material_id }}"
+                    placeholder="Наприклад 411001"
+                >
+            </div>
+            <div class="field">
+                <label for="warehouse-material-name">Найменування сировини</label>
+                <input
+                    id="warehouse-material-name"
+                    name="material_name"
+                    type="text"
+                    list="warehouse-material-name-list"
+                    value="{{ search_material_name }}"
+                    placeholder="Почніть вводити назву"
+                >
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="button primary" type="submit">Показати палети</button>
+        </div>
+    </form>
+
+    <datalist id="warehouse-material-id-list">
+        {% for material in materials_lookup %}
+        <option value="{{ material.id_nr }}">{{ material.description }}</option>
+        {% endfor %}
+    </datalist>
+
+    <datalist id="warehouse-material-name-list">
+        {% for material in materials_lookup %}
+        <option value="{{ material.description }}"></option>
+        {% endfor %}
+    </datalist>
+
+    {% if search_error %}
+    <div class="empty-state" style="margin-top: 18px;">{{ search_error }}</div>
+    {% elif search_result %}
+    <div class="warehouse-summary">
+        <div class="metric-card">
+            <span class="metric-label">Сировина</span>
+            <strong>{{ search_result.material_name or 'Невідома сировина' }}</strong>
+            <span class="muted">IdNr {{ search_result.material_id }} · {{ search_result.unit }}</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Палет знайдено</span>
+            <strong>{{ search_result.pallet_count }}</strong>
+            <span class="muted">Активні палети по цій позиції</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Актуальна вага</span>
+            <strong>{{ search_result.total_actual_quantity }}</strong>
+            <span class="muted">{{ search_result.unit }} зараз на палетах</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Заброньована вага</span>
+            <strong>{{ search_result.total_reserved_quantity }}</strong>
+            <span class="muted">{{ search_result.orders_reserving }} відкритих замовлень</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Фактичний залишок</span>
+            <strong>{{ search_result.total_projected_quantity }}</strong>
+            <span class="muted">{{ search_result.unit }} після виконання замовлень</span>
+        </div>
+    </div>
+    {% elif all_pallets %}
+    <div class="warehouse-summary">
+        <div class="metric-card">
+            <span class="metric-label">Усі палети</span>
+            <strong>{{ all_pallets | length }}</strong>
+            <span class="muted">Зареєстровано в системі</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Режим перегляду</span>
+            <strong>Загальний список</strong>
+            <span class="muted">Без фільтра по сировині</span>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state" style="margin-top: 18px;">У системі ще немає зареєстрованих палет.</div>
+    {% endif %}
+</section>
+
+<section class="table-wrap desktop-scroll-panel warehouse-pallets-panel" style="margin-top: 18px;">
+    <h3>{% if search_result %}Палети по вибраній сировині{% else %}Усі зареєстровані палети{% endif %}</h3>
+    {% if search_result and search_result.pallets %}
+    <table>
+        <thead>
+            <tr>
+                <th>Номер палети</th>
+                <th>Актуальна вага</th>
+                <th>Заброньована вага</th>
+                <th>Фактичний залишок</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pallet in search_result.pallets %}
+            <tr>
+                <td><strong>{{ pallet.pallet_code }}</strong></td>
+                <td>{{ pallet.actual_quantity }} {{ pallet.unit }}</td>
+                <td>{{ pallet.reserved_quantity }} {{ pallet.unit }}</td>
+                <td>{{ pallet.projected_quantity }} {{ pallet.unit }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% elif search_result %}
+    <div class="empty-state">
+        По сировині <strong>{{ search_result.material_name or ('IdNr ' ~ search_result.material_id) }}</strong> активних палет поки не знайдено.
+    </div>
+    {% elif all_pallets %}
+    <table>
+        <thead>
+            <tr>
+                <th>Номер палети</th>
+                <th>IdNr</th>
+                <th>Сировина</th>
+                <th>Актуальна вага</th>
+                <th>Заброньована вага</th>
+                <th>Фактичний залишок</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pallet in all_pallets %}
+            <tr>
+                <td><strong>{{ pallet.pallet_code }}</strong></td>
+                <td>{{ pallet.material_id }}</td>
+                <td>{{ pallet.material_name }}</td>
+                <td>{{ pallet.actual_quantity }} {{ pallet.unit }}</td>
+                <td>{{ pallet.reserved_quantity }} {{ pallet.unit }}</td>
+                <td>{{ pallet.projected_quantity }} {{ pallet.unit }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">У системі ще немає зареєстрованих палет.</div>
+    {% endif %}
+</section>
+
+<script id="warehouse-materials-catalog" type="application/json">{{ materials_lookup | tojson }}</script>
+<script>
+    (() => {
+        const dataNode = document.getElementById("warehouse-materials-catalog");
+        const materialIdInput = document.getElementById("warehouse-material-id");
+        const materialNameInput = document.getElementById("warehouse-material-name");
+
+        if (!dataNode || !materialIdInput || !materialNameInput) {
+            return;
+        }
+
+        const materials = JSON.parse(dataNode.textContent);
+        const byId = new Map(materials.map((item) => [String(item.id_nr), item]));
+        const byName = new Map(
+            materials.map((item) => [String(item.description || "").trim().toLowerCase(), item])
+        );
+
+        const fillMaterial = (material) => {
+            if (!material) {
+                return;
+            }
+
+            materialIdInput.value = material.id_nr;
+            materialNameInput.value = material.description || "";
+        };
+
+        materialIdInput.addEventListener("input", () => {
+            const value = materialIdInput.value.trim();
+            if (!value) {
+                materialNameInput.value = "";
+                return;
+            }
+
+            const material = byId.get(value);
+            if (!material) {
+                materialNameInput.value = "";
+                return;
+            }
+
+            fillMaterial(material);
+        });
+
+        materialNameInput.addEventListener("input", () => {
+            const value = materialNameInput.value.trim().toLowerCase();
+            if (!value) {
+                materialIdInput.value = "";
+                return;
+            }
+
+            const material = byName.get(value);
+            if (!material) {
+                materialIdInput.value = "";
+                return;
+            }
+
+            fillMaterial(material);
+        });
+    })();
+</script>
+{% endblock %}

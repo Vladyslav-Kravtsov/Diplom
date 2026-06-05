@@ -1,0 +1,3332 @@
+{
+  "version": 1,
+  "materials": [
+    {
+      "id_nr": 411020,
+      "description": "Шлунок курячий, заморожений",
+      "unit": "кг",
+      "stock": 0.0,
+      "unit_price": 5.0
+    },
+    {
+      "id_nr": 411040,
+      "description": "Каркас курки, заморожений",
+      "unit": "кг",
+      "stock": 0.0,
+      "unit_price": 7.5
+    },
+    {
+      "id_nr": 411050,
+      "description": "ММВ курки, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411060,
+      "description": "Нутрощі курячі, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411070,
+      "description": "Серце куряче, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411100,
+      "description": "Печінка індички, заморожена",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411110,
+      "description": "Шлунок індички, заморожений",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411120,
+      "description": "Серце індички, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411140,
+      "description": "ММВ індички, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411150,
+      "description": "Каркаси індички, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411190,
+      "description": "М’ясо яловиче, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411200,
+      "description": "Печінка яловича, заморожена",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411220,
+      "description": "Легені яловичі, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411230,
+      "description": "Серце яловиче без кістки, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411260,
+      "description": "Вим’я яловиче, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411280,
+      "description": "Рубець яловичий зелений, заморожений",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411300,
+      "description": "Печінка ягняти, заморожена",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411310,
+      "description": "Рубець ягняти, заморожений",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411320,
+      "description": "Легені ягняти, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411340,
+      "description": "ММВ ягняти, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411360,
+      "description": "Печінка ягняти, заморожена",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411530,
+      "description": "М’ясо кенгуру, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411550,
+      "description": "ММВ качки, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411560,
+      "description": "Каркаси качки, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411570,
+      "description": "Печінка качки, заморожена",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411590,
+      "description": "Серце качки, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411620,
+      "description": "Каркаси кролика, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411630,
+      "description": "Нутрощі кролика, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411650,
+      "description": "М’ясо телятини, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411660,
+      "description": "Легені телятини, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411670,
+      "description": "Серце телятини, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411680,
+      "description": "Нирка телятини, заморожена",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411720,
+      "description": "Легені яловичі, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411890,
+      "description": "Шлунки качки, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411900,
+      "description": "Каркас лосося, заморожений",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 411930,
+      "description": "Креветки, заморожені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 412010,
+      "description": "Печінка куряча свіжа",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 412180,
+      "description": "Селезінка яловича, заморожена",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 412220,
+      "description": "Легені яловичі свіжі",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 412290,
+      "description": "Кубики яловичого м’яса, варені",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 413010,
+      "description": "Морква заморожена 10×10 мм",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 413020,
+      "description": "Горошок заморожений, середньодрібний",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 413030,
+      "description": "Картопля заморожена 10×10",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 413040,
+      "description": "Цукіні заморожені 10×10",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 413050,
+      "description": "Помідор 10×10",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 413060,
+      "description": "Амарант",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 413070,
+      "description": "Гарбуз заморожений 10×10",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 413100,
+      "description": "Батат",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 414000,
+      "description": "Лососева олія",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 414020,
+      "description": "Сафлорова олія",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 415130,
+      "description": "MiaGel Gravy 0001",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 415150,
+      "description": "MiaGel Mousse BEW 0203",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 415200,
+      "description": "Поживна суміш для котів Nutrist 1,95%",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 415210,
+      "description": "Поживна суміш для собак Nutrist 1,65%",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 415400,
+      "description": "Сіль NaCl (хлорид натрію)",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 415520,
+      "description": "Гуарова камедь",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 415700,
+      "description": "Таурин",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 415730,
+      "description": "L-карнітин 50%",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416020,
+      "description": "Пропарений рис",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416030,
+      "description": "Пшоно",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416040,
+      "description": "Цикорій (інулін)",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416080,
+      "description": "Котяча м’ята",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416090,
+      "description": "Морські водорості",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416110,
+      "description": "Шпецле",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416160,
+      "description": "Вапно з водоростей Reico",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416200,
+      "description": "Рідке цільне яйце",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416230,
+      "description": "Кубики сиру",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416240,
+      "description": "Пивні дріжджі",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416260,
+      "description": "Порошок яєчної шкаралупи",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416300,
+      "description": "Брусниця",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416310,
+      "description": "Журавлина ціла, заморожена",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416330,
+      "description": "Чорниця",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416405,
+      "description": "Вода",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 416415,
+      "description": "Пара",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    },
+    {
+      "id_nr": 417030,
+      "description": "ММВ фазана, заморожене",
+      "unit": "",
+      "stock": 0.0,
+      "unit_price": 0.0
+    }
+  ],
+  "products": [
+    {
+      "product_code": 421047,
+      "name": "Leonardo Fleisch Menu mit Lachsöl 85g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 85.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 250.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411040,
+          "ingredient_name": "Каркас курки, заморожений",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 160.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411190,
+          "ingredient_name": "М’ясо яловиче, заморожене",
+          "quantity": 70.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411230,
+          "ingredient_name": "Серце яловиче без кістки, заморожене",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 411220,
+          "ingredient_name": "Легені яловичі, заморожені",
+          "quantity": 120.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 411320,
+          "ingredient_name": "Легені ягняти, заморожені",
+          "quantity": 120.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 22.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        }
+      ]
+    },
+    {
+      "product_code": 421077,
+      "name": "Leonardo Geflügel &Ei 85g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 85.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 250.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 7.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 220.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 200.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411220,
+          "ingredient_name": "Легені яловичі, заморожені",
+          "quantity": 65.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 416200,
+          "ingredient_name": "Рідке цільне яйце",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 15.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        }
+      ]
+    },
+    {
+      "product_code": 421097,
+      "name": "Leonardo Ente mit Käse 85g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 85.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 250.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 45.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 150.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411550,
+          "ingredient_name": "ММВ качки, заморожене",
+          "quantity": 150.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411560,
+          "ingredient_name": "Каркаси качки, заморожені",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 411590,
+          "ingredient_name": "Серце качки, заморожене",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 411220,
+          "ingredient_name": "Легені яловичі, заморожені",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 416230,
+          "ingredient_name": "Кубики сиру",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 17.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 15
+        }
+      ]
+    },
+    {
+      "product_code": 421127,
+      "name": "Leonardo Fasan &Cranberries 85g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 85.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 270.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 6.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 417030,
+          "ingredient_name": "ММВ фазана, заморожене",
+          "quantity": 300.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 120.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 160.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 416310,
+          "ingredient_name": "Журавлина ціла, заморожена",
+          "quantity": 20.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 11.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        }
+      ]
+    },
+    {
+      "product_code": 421137,
+      "name": "Leonardo Wild Heidelbeeren 85g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 85.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 270.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 4.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411530,
+          "ingredient_name": "М’ясо кенгуру, заморожене",
+          "quantity": 300.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 170.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 416330,
+          "ingredient_name": "Чорниця",
+          "quantity": 20.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 13.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        }
+      ]
+    },
+    {
+      "product_code": 421167,
+      "name": "Leo Duck with Pulled Beef Lachsöl 70g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 70.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 310.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411550,
+          "ingredient_name": "ММВ качки, заморожене",
+          "quantity": 125.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411590,
+          "ingredient_name": "Серце качки, заморожене",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411570,
+          "ingredient_name": "Печінка качки, заморожена",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411890,
+          "ingredient_name": "Шлунки качки, заморожені",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 85.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 412290,
+          "ingredient_name": "Кубики яловичого м’яса, варені",
+          "quantity": 140.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 412220,
+          "ingredient_name": "Легені яловичі свіжі",
+          "quantity": 75.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 17.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        }
+      ]
+    },
+    {
+      "product_code": 421177,
+      "name": "Leo Turkey with Pulled Beef Lachsöl 70g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 70.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 310.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 6.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411120,
+          "ingredient_name": "Серце індички, заморожене",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411100,
+          "ingredient_name": "Печінка індички, заморожена",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411140,
+          "ingredient_name": "ММВ індички, заморожене",
+          "quantity": 85.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411110,
+          "ingredient_name": "Шлунок індички, заморожений",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 85.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 412290,
+          "ingredient_name": "Кубики яловичого м’яса, варені",
+          "quantity": 140.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 412220,
+          "ingredient_name": "Легені яловичі свіжі",
+          "quantity": 75.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 16.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        }
+      ]
+    },
+    {
+      "product_code": 421187,
+      "name": "Leo Rind with Pulled Beef Lachsöl 70g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 70.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 310.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 140.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411670,
+          "ingredient_name": "Серце телятини, заморожене",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 412290,
+          "ingredient_name": "Кубики яловичого м’яса, варені",
+          "quantity": 140.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 411190,
+          "ingredient_name": "М’ясо яловиче, заморожене",
+          "quantity": 55.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 411720,
+          "ingredient_name": "Легені яловичі, заморожені",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 17.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        }
+      ]
+    },
+    {
+      "product_code": 421197,
+      "name": "Leo Chicken with Pulled Beef Lachsöl 70g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 70.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 310.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 6.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 140.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 412290,
+          "ingredient_name": "Кубики яловичого м’яса, варені",
+          "quantity": 140.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 412220,
+          "ingredient_name": "Легені яловичі свіжі",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 11.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        }
+      ]
+    },
+    {
+      "product_code": 421227,
+      "name": "HF Katze Lachs & Shrimps 85g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 85.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 270.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416160,
+          "ingredient_name": "Вапно з водоростей Reico",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 130.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411220,
+          "ingredient_name": "Легені яловичі, заморожені",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411900,
+          "ingredient_name": "Каркас лосося, заморожений",
+          "quantity": 250.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411930,
+          "ingredient_name": "Креветки, заморожені",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 5.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        }
+      ]
+    },
+    {
+      "product_code": 421367,
+      "name": "HF Tundra Kaninchen Forelle Zucchini 85g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 85.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 270.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415130,
+          "ingredient_name": "MiaGel Gravy 0001",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 415520,
+          "ingredient_name": "Гуарова камедь",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 415700,
+          "ingredient_name": "Таурин",
+          "quantity": 0.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 416090,
+          "ingredient_name": "Морські водорості",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 416080,
+          "ingredient_name": "Котяча м’ята",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411620,
+          "ingredient_name": "Каркаси кролика, заморожені",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411630,
+          "ingredient_name": "Нутрощі кролика, заморожені",
+          "quantity": 320.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411920,
+          "ingredient_name": "Не знайдено",
+          "quantity": 215.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 413040,
+          "ingredient_name": "Цукіні заморожені 10×10",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 18.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        }
+      ]
+    },
+    {
+      "product_code": 421377,
+      "name": "Tundra Pute Kürbis Katzenminze 85g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 85.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 260.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 415700,
+          "ingredient_name": "Таурин",
+          "quantity": 0.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 3.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 416080,
+          "ingredient_name": "Котяча м’ята",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411100,
+          "ingredient_name": "Печінка індички, заморожена",
+          "quantity": 170.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411120,
+          "ingredient_name": "Серце індички, заморожене",
+          "quantity": 170.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411110,
+          "ingredient_name": "Шлунок індички, заморожений",
+          "quantity": 30.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411150,
+          "ingredient_name": "Каркаси індички, заморожені",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411140,
+          "ingredient_name": "ММВ індички, заморожене",
+          "quantity": 200.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 413070,
+          "ingredient_name": "Гарбуз заморожений 10×10",
+          "quantity": 20.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 14.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        }
+      ]
+    },
+    {
+      "product_code": 421397,
+      "name": "Leo Lamb Reich an Pulled Beef Lachsöl 70g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 70.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 310.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 75.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 130.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411300,
+          "ingredient_name": "Печінка ягняти, заморожена",
+          "quantity": 30.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411340,
+          "ingredient_name": "ММВ ягняти, заморожене",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 411320,
+          "ingredient_name": "Легені ягняти, заморожені",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 412290,
+          "ingredient_name": "Кубики яловичого м’яса, варені",
+          "quantity": 140.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 17.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        }
+      ]
+    },
+    {
+      "product_code": 421497,
+      "name": "Smuldier Rind Karotten 60g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 60.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 300.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415150,
+          "ingredient_name": "MiaGel Mousse BEW 0203",
+          "quantity": 8.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414020,
+          "ingredient_name": "Сафлорова олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 412180,
+          "ingredient_name": "Селезінка яловича, заморожена",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411260,
+          "ingredient_name": "Вим’я яловиче, заморожене",
+          "quantity": 70.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411220,
+          "ingredient_name": "Легені яловичі, заморожені",
+          "quantity": 150.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411200,
+          "ingredient_name": "Печінка яловича, заморожена",
+          "quantity": 30.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 20.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 70.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        },
+        {
+          "material_id": 413010,
+          "ingredient_name": "Морква заморожена 10×10 мм",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 15
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 11.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 16
+        }
+      ]
+    },
+    {
+      "product_code": 421507,
+      "name": "Smuldier Lamm Tomate Zucchini 60g ohne Pulled",
+      "unit_price": 0.0,
+      "pack_weight_grams": 60.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 300.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415150,
+          "ingredient_name": "MiaGel Mousse BEW 0203",
+          "quantity": 8.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414020,
+          "ingredient_name": "Сафлорова олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411340,
+          "ingredient_name": "ММВ ягняти, заморожене",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411360,
+          "ingredient_name": "Печінка ягняти, заморожена",
+          "quantity": 240.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 90.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 413050,
+          "ingredient_name": "Помідор 10×10",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 413040,
+          "ingredient_name": "Цукіні заморожені 10×10",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 11.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        }
+      ]
+    },
+    {
+      "product_code": 421527,
+      "name": "Leonardo Senior Kalb Kürbis 85g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 85.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 280.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415200,
+          "ingredient_name": "Поживна суміш для котів Nutrist 1,95%",
+          "quantity": 19.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 6.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416040,
+          "ingredient_name": "Цикорій (інулін)",
+          "quantity": 10.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 416240,
+          "ingredient_name": "Пивні дріжджі",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 415730,
+          "ingredient_name": "L-карнітин 50%",
+          "quantity": 0.2,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411200,
+          "ingredient_name": "Печінка яловича, заморожена",
+          "quantity": 30.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411660,
+          "ingredient_name": "Легені телятини, заморожені",
+          "quantity": 260.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411650,
+          "ingredient_name": "М’ясо телятини, заморожене",
+          "quantity": 180.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411670,
+          "ingredient_name": "Серце телятини, заморожене",
+          "quantity": 90.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 411680,
+          "ingredient_name": "Нирка телятини, заморожена",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 413070,
+          "ingredient_name": "Гарбуз заморожений 10×10",
+          "quantity": 65.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 11.8,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        }
+      ]
+    },
+    {
+      "product_code": 421627,
+      "name": "Smuldier Huhn Erbsen 60g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 60.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 300.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415150,
+          "ingredient_name": "MiaGel Mousse BEW 0203",
+          "quantity": 8.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 3.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 1.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414020,
+          "ingredient_name": "Сафлорова олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411040,
+          "ingredient_name": "Каркас курки, заморожений",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 170.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 413020,
+          "ingredient_name": "Горошок заморожений, середньодрібний",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 13.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        }
+      ]
+    },
+    {
+      "product_code": 422007,
+      "name": "HF Belc. Ente mit Reis & Preiselbeeren 125g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 125.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 250.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415210,
+          "ingredient_name": "Поживна суміш для собак Nutrist 1,65%",
+          "quantity": 16.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414020,
+          "ingredient_name": "Сафлорова олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411560,
+          "ingredient_name": "Каркаси качки, заморожені",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411550,
+          "ingredient_name": "ММВ качки, заморожене",
+          "quantity": 150.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411590,
+          "ingredient_name": "Серце качки, заморожене",
+          "quantity": 30.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411890,
+          "ingredient_name": "Шлунки качки, заморожені",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411340,
+          "ingredient_name": "ММВ ягняти, заморожене",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411300,
+          "ingredient_name": "Печінка ягняти, заморожена",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 411320,
+          "ingredient_name": "Легені ягняти, заморожені",
+          "quantity": 100.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 411310,
+          "ingredient_name": "Рубець ягняти, заморожений",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 416020,
+          "ingredient_name": "Пропарений рис",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        },
+        {
+          "material_id": 416300,
+          "ingredient_name": "Брусниця",
+          "quantity": 20.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 15
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 14.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 16
+        }
+      ]
+    },
+    {
+      "product_code": 422017,
+      "name": "Belcando Rind & Spätzle mit Zucchini 125g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 125.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 250.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415210,
+          "ingredient_name": "Поживна суміш для собак Nutrist 1,65%",
+          "quantity": 16.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414020,
+          "ingredient_name": "Сафлорова олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411260,
+          "ingredient_name": "Вим’я яловиче, заморожене",
+          "quantity": 70.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411200,
+          "ingredient_name": "Печінка яловича, заморожена",
+          "quantity": 30.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411190,
+          "ingredient_name": "М’ясо яловиче, заморожене",
+          "quantity": 90.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411230,
+          "ingredient_name": "Серце яловиче без кістки, заморожене",
+          "quantity": 130.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411220,
+          "ingredient_name": "Легені яловичі, заморожені",
+          "quantity": 210.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411280,
+          "ingredient_name": "Рубець яловичий зелений, заморожений",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 412180,
+          "ingredient_name": "Селезінка яловича, заморожена",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 416110,
+          "ingredient_name": "Шпецле",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 413040,
+          "ingredient_name": "Цукіні заморожені 10×10",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 11.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 15
+        }
+      ]
+    },
+    {
+      "product_code": 422027,
+      "name": "BELCANDO Lamm & Kartoffel mit Cranberries 125g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 125.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 250.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415210,
+          "ingredient_name": "Поживна суміш для собак Nutrist 1,65%",
+          "quantity": 16.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 4.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414020,
+          "ingredient_name": "Сафлорова олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411340,
+          "ingredient_name": "ММВ ягняти, заморожене",
+          "quantity": 120.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411320,
+          "ingredient_name": "Легені ягняти, заморожені",
+          "quantity": 320.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411310,
+          "ingredient_name": "Рубець ягняти, заморожений",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411300,
+          "ingredient_name": "Печінка ягняти, заморожена",
+          "quantity": 140.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 416310,
+          "ingredient_name": "Журавлина ціла, заморожена",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 413030,
+          "ingredient_name": "Картопля заморожена 10×10",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 12.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        }
+      ]
+    },
+    {
+      "product_code": 422037,
+      "name": "HF Bel. Huhn & Reis mit Zucchini &Möhren 125g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 125.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 250.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415210,
+          "ingredient_name": "Поживна суміш для собак Nutrist 1,65%",
+          "quantity": 16.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414020,
+          "ingredient_name": "Сафлорова олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411040,
+          "ingredient_name": "Каркас курки, заморожений",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 220.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 150.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 110.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 90.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 416020,
+          "ingredient_name": "Пропарений рис",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 413010,
+          "ingredient_name": "Морква заморожена 10×10 мм",
+          "quantity": 20.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 413040,
+          "ingredient_name": "Цукіні заморожені 10×10",
+          "quantity": 20.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 11.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        }
+      ]
+    },
+    {
+      "product_code": 422127,
+      "name": "HF Belcando Kaninchen Geflügel Lamm 125g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 125.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 220.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415210,
+          "ingredient_name": "Поживна суміш для собак Nutrist 1,65%",
+          "quantity": 16.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 4.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414020,
+          "ingredient_name": "Сафлорова олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411620,
+          "ingredient_name": "Каркаси кролика, заморожені",
+          "quantity": 140.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411630,
+          "ingredient_name": "Нутрощі кролика, заморожені",
+          "quantity": 120.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 80.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 411300,
+          "ingredient_name": "Печінка ягняти, заморожена",
+          "quantity": 20.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        },
+        {
+          "material_id": 411320,
+          "ingredient_name": "Легені ягняти, заморожені",
+          "quantity": 120.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 13
+        },
+        {
+          "material_id": 413100,
+          "ingredient_name": "Батат",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 14
+        },
+        {
+          "material_id": 416030,
+          "ingredient_name": "Пшоно",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 15
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 12.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 16
+        }
+      ]
+    },
+    {
+      "product_code": 422137,
+      "name": "Belcando Truthahn Amaranth Erbsen 125g",
+      "unit_price": 0.0,
+      "pack_weight_grams": 125.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 240.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415210,
+          "ingredient_name": "Поживна суміш для собак Nutrist 1,65%",
+          "quantity": 16.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 6.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414020,
+          "ingredient_name": "Сафлорова олія",
+          "quantity": 5.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411100,
+          "ingredient_name": "Печінка індички, заморожена",
+          "quantity": 160.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411120,
+          "ingredient_name": "Серце індички, заморожене",
+          "quantity": 30.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411140,
+          "ingredient_name": "ММВ індички, заморожене",
+          "quantity": 160.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 411110,
+          "ingredient_name": "Шлунок індички, заморожений",
+          "quantity": 280.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 413020,
+          "ingredient_name": "Горошок заморожений, середньодрібний",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 413060,
+          "ingredient_name": "Амарант",
+          "quantity": 50.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 10.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        }
+      ]
+    },
+    {
+      "product_code": 422727,
+      "name": "Junior Huhn Karotten 125g Belcando neu",
+      "unit_price": 0.0,
+      "pack_weight_grams": 125.0,
+      "recipe_total_weight": 1000.0,
+      "recipe_items": [
+        {
+          "material_id": 416405,
+          "ingredient_name": "Вода",
+          "quantity": 240.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 1
+        },
+        {
+          "material_id": 415210,
+          "ingredient_name": "Поживна суміш для собак Nutrist 1,65%",
+          "quantity": 16.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 2
+        },
+        {
+          "material_id": 415400,
+          "ingredient_name": "Сіль NaCl (хлорид натрію)",
+          "quantity": 2.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 3
+        },
+        {
+          "material_id": 416260,
+          "ingredient_name": "Порошок яєчної шкаралупи",
+          "quantity": 6.5,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 4
+        },
+        {
+          "material_id": 414000,
+          "ingredient_name": "Лососева олія",
+          "quantity": 10.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 5
+        },
+        {
+          "material_id": 411050,
+          "ingredient_name": "ММВ курки, заморожене",
+          "quantity": 200.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 6
+        },
+        {
+          "material_id": 411060,
+          "ingredient_name": "Нутрощі курячі, заморожені",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 7
+        },
+        {
+          "material_id": 411070,
+          "ingredient_name": "Серце куряче, заморожене",
+          "quantity": 60.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 8
+        },
+        {
+          "material_id": 412010,
+          "ingredient_name": "Печінка куряча свіжа",
+          "quantity": 200.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 9
+        },
+        {
+          "material_id": 411020,
+          "ingredient_name": "Шлунок курячий, заморожений",
+          "quantity": 150.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 10
+        },
+        {
+          "material_id": 413010,
+          "ingredient_name": "Морква заморожена 10×10 мм",
+          "quantity": 40.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 11
+        },
+        {
+          "material_id": 416415,
+          "ingredient_name": "Пара",
+          "quantity": 15.0,
+          "unit": "кг/тонну",
+          "note": "",
+          "position": 12
+        }
+      ]
+    }
+  ]
+}

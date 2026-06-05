@@ -1,0 +1,507 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} · Товар{% endblock %}
+
+{% block content %}
+<style>
+    .products-shell {
+        display: grid;
+        gap: 12px;
+    }
+
+    .product-card {
+        border: 1px solid rgba(126, 59, 30, 0.12);
+        border-radius: 20px;
+        background: rgba(255, 253, 248, 0.9);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .product-card summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 16px 18px;
+    }
+
+    .product-card summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .product-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+    }
+
+    .product-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.06rem;
+        margin-bottom: 4px;
+    }
+
+    .summary-label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+    }
+
+    .summary-value {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .product-body {
+        padding: 0 18px 18px;
+    }
+
+    .product-toolbar {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+    }
+
+    .product-toolbar form {
+        margin: 0;
+    }
+
+    .product-meta {
+        display: grid;
+        gap: 10px;
+    }
+
+    .recipe-note {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+    }
+
+    .recipe-editor {
+        display: grid;
+        gap: 12px;
+    }
+
+    .recipe-editor-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .recipe-editor-head .field {
+        margin-bottom: 0;
+        min-width: 220px;
+    }
+
+    .recipe-editor-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .recipe-row-actions {
+        width: 90px;
+    }
+
+    .recipe-input {
+        min-width: 110px;
+        padding: 8px 10px;
+        border-radius: 12px;
+    }
+
+    .recipe-input.readonly {
+        background: rgba(248, 242, 232, 0.95);
+        color: var(--muted);
+    }
+
+    .recipe-remove {
+        width: 100%;
+        padding: 8px 10px;
+        border: none;
+        border-radius: 12px;
+        background: rgba(140, 51, 40, 0.1);
+        color: var(--danger-text);
+        cursor: pointer;
+        font: inherit;
+    }
+
+    @media (min-width: 1100px) {
+        .product-recipe-table {
+            max-height: calc(100vh - 290px);
+        }
+    }
+
+    @media (max-width: 960px) {
+        .product-summary,
+        .product-toolbar {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="section-head">
+    <span class="eyebrow">Товар</span>
+    <h2>Каталог товарів, ціна та собівартість.</h2>
+    <p>Тут зібрані всі товари з каталогу БД. Собівартість рахується автоматично з рецепта та актуальних цін сировини, а всередині кожного товару можна розгорнути й відредагувати повний склад.</p>
+</div>
+
+<section class="panel">
+    <h3>Список товарів</h3>
+    <p class="recipe-note">Ціна за одиницю товару зберігається окремо, а собівартість перераховується автоматично щоразу на основі рецепта та довідника сировини.</p>
+
+    {% if products %}
+    <div class="products-shell">
+        {% for product in products %}
+        <details class="product-card" id="product-{{ product.id }}" {% if open_product_id == product.id %}open{% endif %}>
+            <summary>
+                <div class="product-summary">
+                    <div>
+                        <div class="product-title">{{ product.name }}</div>
+                        <div class="muted">Код {{ product.product_code }} · {{ product.pack_weight_label }} · {{ product.recipe_items|length }} компонентів</div>
+                    </div>
+                    <div>
+                        <span class="summary-label">Ціна за одиницю</span>
+                        <span class="summary-value">{{ '%.2f'|format(product.unit_price) }}</span>
+                    </div>
+                    <div>
+                        <span class="summary-label">Собівартість</span>
+                        <span class="summary-value">
+                            {% if product.cost_price is not none %}
+                            {{ '%.2f'|format(product.cost_price) }}
+                            {% else %}
+                            —
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div>
+                        <span class="summary-label">Партія</span>
+                        <span class="summary-value">{{ product.recipe_total_weight }} кг</span>
+                    </div>
+                    <div>
+                        <span class="summary-label">Одиниць з партії</span>
+                        <span class="summary-value">
+                            {% if product.units_per_batch is not none %}
+                            {{ product.units_per_batch }}
+                            {% else %}
+                            —
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </summary>
+
+            <div class="product-body">
+                <div class="product-toolbar">
+                    <form action="/products" method="post" class="panel">
+                        <h3>Ціна товару</h3>
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <div class="field">
+                            <label for="unit_price_{{ product.id }}">Ціна за одиницю</label>
+                            <input
+                                id="unit_price_{{ product.id }}"
+                                name="unit_price"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value="{{ '%.2f'|format(product.unit_price) }}"
+                                required
+                            >
+                        </div>
+                        <div class="actions">
+                            <button class="button primary" type="submit">Зберегти ціну</button>
+                        </div>
+                    </form>
+
+                    <div class="product-meta">
+                        <div class="metric-card">
+                            <span class="metric-label">Собівартість партії</span>
+                            <strong>{{ '%.2f'|format(product.batch_cost) }}</strong>
+                            <span class="muted">Розрахунок для {{ product.recipe_total_weight }} кг готового товару</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Собівартість одиниці</span>
+                            <strong>
+                                {% if product.cost_price is not none %}
+                                {{ '%.2f'|format(product.cost_price) }}
+                                {% else %}
+                                —
+                                {% endif %}
+                            </strong>
+                            <span class="muted">Вихід за фасуванням {{ product.pack_weight_label }}</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Ціни в рецепті</span>
+                            <strong>{{ product.recipe_items|length - product.missing_pricing_count }} / {{ product.recipe_items|length }}</strong>
+                            <span class="muted">
+                                {% if product.missing_pricing_count %}
+                                Для {{ product.missing_pricing_count }} компонентів ще не задана ціна сировини
+                                {% else %}
+                                Для всіх компонентів рецепта ціни заповнені
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="/products/{{ product.id }}/recipe" method="post" class="recipe-editor">
+                    <div class="recipe-editor-head">
+                        <div class="field">
+                            <label for="recipe_total_weight_{{ product.id }}">Загальна вага партії</label>
+                            <input
+                                id="recipe_total_weight_{{ product.id }}"
+                                name="recipe_total_weight"
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                value="{{ product.recipe_total_weight }}"
+                                required
+                            >
+                        </div>
+                        <div class="recipe-editor-actions">
+                            <button class="button secondary add-recipe-row" type="button">Додати інгредієнт</button>
+                            <button class="button primary" type="submit">Зберегти рецепт</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap desktop-scroll-panel product-recipe-table" style="padding: 0;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>IdNr</th>
+                                    <th>Компонент рецепта</th>
+                                    <th>Норма</th>
+                                    <th>Ціна сировини</th>
+                                    <th>Собівартість рядка</th>
+                                    <th>Примітка</th>
+                                    <th>Дія</th>
+                                </tr>
+                            </thead>
+                            <tbody class="recipe-items-body">
+                                {% for item in product.recipe_items %}
+                                <tr class="recipe-row">
+                                    <td>
+                                        <input
+                                            class="recipe-input recipe-material-id"
+                                            name="item_material_id"
+                                            type="text"
+                                            inputmode="numeric"
+                                            list="materials-id-list"
+                                            value="{{ item.material_id or '' }}"
+                                            placeholder="Наприклад 411100"
+                                        >
+                                    </td>
+                                    <td>
+                                        <input
+                                            class="recipe-input recipe-material-name"
+                                            name="item_ingredient_name"
+                                            type="text"
+                                            list="materials-name-list"
+                                            value="{{ item.ingredient_name }}"
+                                            placeholder="Назва інгредієнта"
+                                        >
+                                    </td>
+                                    <td>
+                                        <input
+                                            class="recipe-input recipe-quantity"
+                                            name="item_quantity"
+                                            type="number"
+                                            min="0"
+                                            step="0.01"
+                                            value="{{ item.quantity }}"
+                                        >
+                                        <div class="muted">{{ item.unit }}</div>
+                                    </td>
+                                    <td>
+                                        <input
+                                            class="recipe-input recipe-unit-price readonly"
+                                            type="number"
+                                            value="{{ '%.2f'|format(item.material_unit_price) }}"
+                                            readonly
+                                        >
+                                    </td>
+                                    <td>
+                                        <input
+                                            class="recipe-input recipe-line-cost readonly"
+                                            type="number"
+                                            value="{{ '%.2f'|format(item.line_cost) }}"
+                                            readonly
+                                        >
+                                    </td>
+                                    <td>
+                                        <input
+                                            class="recipe-input"
+                                            name="item_note"
+                                            type="text"
+                                            value="{{ item.note }}"
+                                            placeholder="Примітка"
+                                        >
+                                    </td>
+                                    <td class="recipe-row-actions">
+                                        <button class="recipe-remove remove-recipe-row" type="button">Прибрати</button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </details>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">Каталог товарів поки порожній. Перевірте seed-каталог або наповнення БД, щоб підтягнути товари.</div>
+    {% endif %}
+</section>
+
+<datalist id="materials-id-list">
+    {% for material in materials_lookup %}
+    <option value="{{ material.id_nr }}">{{ material.description }}</option>
+    {% endfor %}
+</datalist>
+<datalist id="materials-name-list">
+    {% for material in materials_lookup %}
+    <option value="{{ material.description }}"></option>
+    {% endfor %}
+</datalist>
+
+<template id="recipe-row-template">
+    <tr class="recipe-row">
+        <td>
+            <input
+                class="recipe-input recipe-material-id"
+                name="item_material_id"
+                type="text"
+                inputmode="numeric"
+                list="materials-id-list"
+                placeholder="Наприклад 411100"
+            >
+        </td>
+        <td>
+            <input
+                class="recipe-input recipe-material-name"
+                name="item_ingredient_name"
+                type="text"
+                list="materials-name-list"
+                placeholder="Назва інгредієнта"
+            >
+        </td>
+        <td>
+            <input
+                class="recipe-input recipe-quantity"
+                name="item_quantity"
+                type="number"
+                min="0"
+                step="0.01"
+                value=""
+            >
+            <div class="muted">кг/тонну</div>
+        </td>
+        <td>
+            <input class="recipe-input recipe-unit-price readonly" type="number" value="" readonly>
+        </td>
+        <td>
+            <input class="recipe-input recipe-line-cost readonly" type="number" value="" readonly>
+        </td>
+        <td>
+            <input class="recipe-input" name="item_note" type="text" value="" placeholder="Примітка">
+        </td>
+        <td class="recipe-row-actions">
+            <button class="recipe-remove remove-recipe-row" type="button">Прибрати</button>
+        </td>
+    </tr>
+</template>
+
+<script id="materials-catalog" type="application/json">{{ materials_lookup | tojson }}</script>
+<script>
+    (() => {
+        const dataNode = document.getElementById("materials-catalog");
+        const rowTemplate = document.getElementById("recipe-row-template");
+        if (!dataNode || !rowTemplate) {
+            return;
+        }
+
+        const materials = JSON.parse(dataNode.textContent);
+        const byId = new Map(materials.map((item) => [String(item.id_nr), item]));
+        const byName = new Map(materials.map((item) => [String(item.description || "").trim().toLowerCase(), item]));
+
+        const updateRowCost = (row) => {
+            const materialIdInput = row.querySelector(".recipe-material-id");
+            const materialNameInput = row.querySelector(".recipe-material-name");
+            const quantityInput = row.querySelector(".recipe-quantity");
+            const unitPriceInput = row.querySelector(".recipe-unit-price");
+            const lineCostInput = row.querySelector(".recipe-line-cost");
+
+            let material = byId.get(materialIdInput.value.trim());
+            if (!material) {
+                material = byName.get(materialNameInput.value.trim().toLowerCase());
+            }
+
+            if (material) {
+                materialIdInput.value = material.id_nr;
+                materialNameInput.value = material.description;
+                unitPriceInput.value = Number(material.unit_price || 0).toFixed(2);
+            } else {
+                unitPriceInput.value = "";
+            }
+
+            const quantity = Number(quantityInput.value || 0);
+            const unitPrice = Number(unitPriceInput.value || 0);
+            lineCostInput.value = quantity > 0 || unitPrice > 0
+                ? (quantity * unitPrice).toFixed(2)
+                : "";
+        };
+
+        const bindRow = (row, body) => {
+            const materialIdInput = row.querySelector(".recipe-material-id");
+            const materialNameInput = row.querySelector(".recipe-material-name");
+            const quantityInput = row.querySelector(".recipe-quantity");
+            const removeButton = row.querySelector(".remove-recipe-row");
+
+            materialIdInput.addEventListener("input", () => updateRowCost(row));
+            materialNameInput.addEventListener("input", () => updateRowCost(row));
+            quantityInput.addEventListener("input", () => updateRowCost(row));
+
+            removeButton.addEventListener("click", () => {
+                if (body.querySelectorAll(".recipe-row").length > 1) {
+                    row.remove();
+                    return;
+                }
+
+                row.querySelectorAll("input").forEach((input) => {
+                    if (!input.readOnly) {
+                        input.value = "";
+                    } else {
+                        input.value = "";
+                    }
+                });
+            });
+
+            updateRowCost(row);
+        };
+
+        document.querySelectorAll(".recipe-editor").forEach((form) => {
+            const body = form.querySelector(".recipe-items-body");
+            const addButton = form.querySelector(".add-recipe-row");
+
+            body.querySelectorAll(".recipe-row").forEach((row) => {
+                bindRow(row, body);
+            });
+
+            addButton.addEventListener("click", () => {
+                const row = rowTemplate.content.firstElementChild.cloneNode(true);
+                body.appendChild(row);
+                bindRow(row, body);
+            });
+        });
+    })();
+</script>
+{% endblock %}

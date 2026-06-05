@@ -1,0 +1,1239 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} · Замовлення{% endblock %}
+
+{% block content %}
+<style>
+    .order-submenu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .order-subitem {
+        display: block;
+        padding: 16px 18px;
+        border-radius: 20px;
+        background: rgba(255, 253, 248, 0.88);
+        border: 1px solid rgba(126, 59, 30, 0.12);
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .order-subitem:hover {
+        transform: translateY(-1px);
+    }
+
+    .order-subitem.active {
+        border-color: rgba(28, 92, 109, 0.28);
+        background: linear-gradient(180deg, rgba(219, 232, 239, 0.7) 0%, rgba(255, 253, 248, 0.95) 100%);
+    }
+
+    .order-subitem h3 {
+        margin: 8px 0 6px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.08rem;
+    }
+
+    .order-subitem p,
+    .order-subitem span {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .inline-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(28, 92, 109, 0.08);
+        color: var(--accent);
+        font-size: 0.8rem;
+    }
+
+    .readonly-field {
+        background: rgba(248, 242, 232, 0.95);
+        color: var(--muted);
+    }
+
+    .helper-text {
+        margin: -4px 0 14px;
+        color: var(--muted);
+        font-size: 0.92rem;
+    }
+
+    .money {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+    }
+
+    .items-builder {
+        display: grid;
+        gap: 8px;
+    }
+
+    .item-row {
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(248, 242, 232, 0.72);
+        border: 1px solid rgba(126, 59, 30, 0.1);
+    }
+
+    .shipment-items-table-head,
+    .item-row-grid {
+        display: grid;
+        grid-template-columns: 120px minmax(220px, 1.7fr) 110px 90px 110px 110px 54px;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .shipment-items-table-head {
+        margin-bottom: 8px;
+        padding: 0 12px;
+        color: var(--muted);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    .shipment-item-cell {
+        display: grid;
+        gap: 4px;
+    }
+
+    .shipment-item-cell input {
+        min-width: 0;
+    }
+
+    .shipment-item-cell label {
+        font-size: 0.74rem;
+    }
+
+    .ghost-button {
+        padding: 8px 10px;
+        border: none;
+        border-radius: 12px;
+        background: rgba(140, 51, 40, 0.1);
+        color: var(--danger-text);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.82rem;
+        line-height: 1;
+    }
+
+    .shipment-list {
+        display: grid;
+        gap: 14px;
+    }
+
+    .shipment-card {
+        border: 1px solid rgba(126, 59, 30, 0.12);
+        border-radius: 20px;
+        background: rgba(255, 253, 248, 0.88);
+        overflow: hidden;
+    }
+
+    .shipment-card summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 14px 16px;
+    }
+
+    .shipment-card summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .shipment-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+    }
+
+    .shipment-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+
+    .shipment-value {
+        font-weight: 600;
+    }
+
+    .shipment-meta {
+        color: var(--muted);
+        font-size: 0.86rem;
+    }
+
+    .shipment-body {
+        padding: 0 16px 16px;
+    }
+
+    .shipment-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .shipment-actions form {
+        margin: 0;
+    }
+
+    .line-input {
+        min-width: 110px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+    }
+
+    .difference-good {
+        color: var(--success-text);
+        font-weight: 600;
+    }
+
+    .difference-bad {
+        color: var(--danger-text);
+        font-weight: 600;
+    }
+
+    .labels-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .label-chip {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 7px 9px;
+        border-radius: 12px;
+        background: rgba(28, 92, 109, 0.08);
+        color: var(--accent);
+        font-size: 0.8rem;
+    }
+
+    .history-list {
+        display: grid;
+        gap: 14px;
+    }
+
+    .history-body {
+        padding: 0 16px 16px;
+    }
+
+    .history-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .history-meta-card {
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(248, 242, 232, 0.72);
+        border: 1px solid rgba(126, 59, 30, 0.08);
+    }
+
+    .history-meta-card strong {
+        display: block;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.15rem;
+        margin-bottom: 4px;
+    }
+
+    .history-type-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .history-type-tab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(126, 59, 30, 0.12);
+        background: rgba(255, 253, 248, 0.88);
+        color: var(--muted);
+        font-size: 0.86rem;
+        transition: 0.2s ease;
+    }
+
+    .history-type-tab.active {
+        color: var(--ink);
+        border-color: rgba(28, 92, 109, 0.28);
+        background: rgba(219, 232, 239, 0.78);
+    }
+
+    .order-list-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .order-list-head h3 {
+        margin-bottom: 0;
+    }
+
+    .order-list-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .sort-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sort-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(126, 59, 30, 0.12);
+        background: rgba(255, 253, 248, 0.88);
+        color: var(--muted);
+        font-size: 0.86rem;
+        transition: 0.2s ease;
+    }
+
+    .sort-pill.active {
+        color: var(--ink);
+        border-color: rgba(28, 92, 109, 0.28);
+        background: rgba(219, 232, 239, 0.78);
+    }
+
+    .order-create-button {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+        color: white;
+        box-shadow: 0 14px 28px rgba(126, 59, 30, 0.18);
+        cursor: pointer;
+        font: inherit;
+        font-size: 1.7rem;
+        line-height: 1;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .order-create-button:hover {
+        transform: translateY(-1px);
+    }
+
+    .order-create-button[aria-expanded="true"] {
+        transform: rotate(45deg);
+    }
+
+    .production-create-sheet {
+        margin-bottom: 16px;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(248, 242, 232, 0.82);
+        border: 1px solid rgba(126, 59, 30, 0.1);
+    }
+
+    .production-create-grid {
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .production-create-grid .field {
+        margin-bottom: 0;
+    }
+
+    .production-create-actions {
+        margin-top: 10px;
+    }
+
+    .production-create-sheet[hidden] {
+        display: none !important;
+    }
+
+    .clickable-order-row {
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .clickable-order-row:hover {
+        background: rgba(248, 242, 232, 0.55);
+    }
+
+    @media (min-width: 1100px) {
+        .order-workspace {
+            grid-template-columns: 340px minmax(0, 1fr);
+        }
+
+        .order-list-panel {
+            max-height: calc(100vh - 150px);
+        }
+
+        .shipment-summary {
+            grid-template-columns: minmax(0, 1.6fr) repeat(5, minmax(100px, 1fr));
+        }
+    }
+
+    @media (min-width: 881px) {
+        .shipment-item-cell label {
+            display: none;
+        }
+    }
+
+    @media (max-width: 880px) {
+        .shipment-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .shipment-items-table-head {
+            display: none;
+        }
+
+        .item-row-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+</style>
+
+<div class="section-head">
+    <span class="eyebrow">Замовлення</span>
+    {% if order_mode == "production" %}
+    <h2>Замовлення до виробництва.</h2>
+    <p>Тут зберігаються продукти, які ми маємо виготовити: клієнт, продукт, кількість, стан виконання і дедлайн.</p>
+    {% elif order_mode == "history" %}
+    <h2>Історія замовлень.</h2>
+    {% if history_type == "supply" %}
+    <p>Тут зберігаються фури, які вже пройшли приймання, отримали labels і були перенесені на склад.</p>
+    {% else %}
+    <p>Тут зберігаються всі виконані виробничі замовлення разом із кількістю списаних матеріалів і палетами, з яких це списання було зроблене.</p>
+    {% endif %}
+    {% else %}
+    <h2>Замовлення виробництва.</h2>
+    <p>Тут кожен запис означає одну фуру з товаром: номер фури, дата і час прибуття, а всередині неї список сировини, яка буде доставлена.</p>
+    {% endif %}
+</div>
+
+<section class="order-submenu">
+    {% for item in order_submenu %}
+    <a href="{{ item.href }}" class="order-subitem {% if item.active %}active{% endif %}">
+        <span class="inline-meta">Підменю</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.subtitle }}</p>
+    </a>
+{% endfor %}
+</section>
+
+{% if order_mode == "production" %}
+<section class="table-wrap desktop-scroll-panel order-list-panel">
+    <div class="order-list-head">
+        <h3>Список замовлень до виробництва</h3>
+        <div class="order-list-controls">
+            <div class="sort-pills">
+                <a
+                    href="/orders/production?sort=due_date_asc"
+                    class="sort-pill {% if production_sort == 'due_date_asc' %}active{% endif %}"
+                >
+                    За дедлайном
+                </a>
+                <a
+                    href="/orders/production?sort=created_desc"
+                    class="sort-pill {% if production_sort == 'created_desc' %}active{% endif %}"
+                >
+                    Нові зверху
+                </a>
+            </div>
+            <button
+                id="production-order-toggle"
+                class="order-create-button"
+                type="button"
+                aria-label="Додати нове замовлення"
+                aria-controls="production-order-form-panel"
+                aria-expanded="false"
+            >
+                +
+            </button>
+        </div>
+    </div>
+
+    <div id="production-order-form-panel" class="production-create-sheet" hidden>
+        <form action="/orders/production" method="post">
+            <input type="hidden" name="sort" value="{{ production_sort }}">
+            <div class="form-grid production-create-grid">
+                <div class="field">
+                    <label for="order_number">Номер замовлення</label>
+                    <input id="order_number" name="order_number" type="text" placeholder="Наприклад PRD-20260516-001">
+                </div>
+                <div class="field">
+                    <label for="due_date">Дедлайн</label>
+                    <input id="due_date" name="due_date" type="date">
+                </div>
+                <div class="field">
+                    <label for="partner_name">Клієнт</label>
+                    <input id="partner_name" name="partner_name" type="text" placeholder="Назва клієнта або контрагента" required>
+                </div>
+                <div class="field">
+                    <label for="quantity">Кількість</label>
+                    <input id="quantity" name="quantity" type="number" min="0" step="0.01" placeholder="0" required>
+                </div>
+                <div class="field span-2">
+                    <label for="product_name">Продукт</label>
+                    <input id="product_name" name="product_name" type="text" list="products-name-list" placeholder="Оберіть товар із каталогу" required>
+                </div>
+            </div>
+            <div class="actions production-create-actions">
+                <button class="button primary" type="submit">Додати замовлення</button>
+            </div>
+        </form>
+    </div>
+
+    <datalist id="products-name-list">
+        {% for product in products_lookup %}
+        <option value="{{ product.name }}"></option>
+        {% endfor %}
+    </datalist>
+
+    {% if orders %}
+    <table>
+        <thead>
+            <tr>
+                <th>Номер</th>
+                <th>Клієнт / продукт</th>
+                <th>Кількість</th>
+                <th>Сировина</th>
+                <th>Статус</th>
+                <th>Дедлайн</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr
+                class="clickable-order-row"
+                data-order-url="/orders/production/{{ order.id }}"
+                tabindex="0"
+                role="link"
+            >
+                <td>
+                    <strong>{{ order.order_number }}</strong>
+                    <span class="muted">{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</span>
+                </td>
+                <td>
+                    <strong>{{ order.customer_name }}</strong>
+                    <span class="muted">{{ order.product_name }}</span>
+                </td>
+                <td>{{ order.quantity }}</td>
+                <td>
+                    <span class="badge {{ order.supply_status_kind or 'progress' }}">
+                        {{ order.supply_status_label or 'Не розраховано' }}
+                    </span>
+                    {% if order.supply_status_note %}
+                    <span class="muted">{{ order.supply_status_note }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <span class="badge {% if order.status == 'Нове' %}new{% elif order.status == 'У роботі' %}progress{% else %}ready{% endif %}">
+                        {{ order.status }}
+                    </span>
+                </td>
+                <td>
+                    {{ order.due_date.strftime('%d.%m.%Y') if order.due_date else 'Не задано' }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">Поки немає жодного замовлення до виробництва.</div>
+    {% endif %}
+</section>
+
+<script>
+    (() => {
+        const toggleButton = document.getElementById("production-order-toggle");
+        const formPanel = document.getElementById("production-order-form-panel");
+
+        if (!toggleButton || !formPanel) {
+            return;
+        }
+
+        toggleButton.addEventListener("click", () => {
+            const willOpen = formPanel.hasAttribute("hidden");
+            formPanel.toggleAttribute("hidden");
+            toggleButton.setAttribute("aria-expanded", willOpen ? "true" : "false");
+
+            if (willOpen) {
+                const firstInput = formPanel.querySelector("input, select, textarea");
+                if (firstInput) {
+                    firstInput.focus();
+                }
+            }
+        });
+
+        document.querySelectorAll(".clickable-order-row").forEach((row) => {
+            const targetUrl = row.dataset.orderUrl;
+            if (!targetUrl) {
+                return;
+            }
+
+            row.addEventListener("click", () => {
+                window.location.href = targetUrl;
+            });
+
+            row.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    window.location.href = targetUrl;
+                }
+            });
+        });
+    })();
+</script>
+{% elif order_mode == "history" %}
+<section class="panel">
+    <div class="history-type-tabs">
+        <a
+            href="/orders/history?history_type=production"
+            class="history-type-tab {% if history_type == 'production' %}active{% endif %}"
+        >
+            Замовлення до виробництва
+        </a>
+        <a
+            href="/orders/history?history_type=supply"
+            class="history-type-tab {% if history_type == 'supply' %}active{% endif %}"
+        >
+            Фури на складі
+        </a>
+    </div>
+
+    {% if history_type == "production" %}
+    <h3>Виконані замовлення до виробництва</h3>
+    {% if history_orders %}
+    <div class="history-list">
+        {% for item in history_orders %}
+        <details class="shipment-card" {% if loop.first %}open{% endif %}>
+            <summary>
+                <div class="shipment-summary">
+                    <div>
+                        <div class="shipment-title">{{ item.order.order_number }}</div>
+                        <div class="shipment-meta">{{ item.order.customer_name }}</div>
+                        <div class="shipment-meta" style="margin-top: 6px;">{{ item.order.product_name }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Виготовлено пакетів</div>
+                        <div class="shipment-value">{{ item.produced_packages }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Сировин у списанні</div>
+                        <div class="shipment-value">{{ item.materials_count }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Використано палет</div>
+                        <div class="shipment-value">{{ item.total_pallets_used }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Сумарно списано</div>
+                        <div class="shipment-value">{{ item.total_writeoff_quantity }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Закрито</div>
+                        <div class="shipment-value">{{ item.closed_at.strftime('%d.%m.%Y %H:%M') }}</div>
+                    </div>
+                </div>
+            </summary>
+            <div class="history-body">
+                <div class="history-meta-grid">
+                    <div class="history-meta-card">
+                        <strong>{{ item.order.quantity }}</strong>
+                        <span class="shipment-meta">Планова кількість пакетів</span>
+                    </div>
+                    <div class="history-meta-card">
+                        <strong>{{ item.produced_packages }}</strong>
+                        <span class="shipment-meta">Фактично виготовлено</span>
+                    </div>
+                    <div class="history-meta-card">
+                        <strong>{{ item.materials_count }}</strong>
+                        <span class="shipment-meta">Інгредієнтів списано</span>
+                    </div>
+                    <div class="history-meta-card">
+                        <strong><a href="/orders/production/{{ item.order.id }}">Відкрити</a></strong>
+                        <span class="shipment-meta">Повна картка замовлення</span>
+                    </div>
+                </div>
+
+                {% if item.writeoff_lines %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>IdNr</th>
+                            <th>Сировина</th>
+                            <th>Списано</th>
+                            <th>Палети</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for line in item.writeoff_lines %}
+                        <tr>
+                            <td>{{ line.material_id }}</td>
+                            <td>{{ line.material_name }}</td>
+                            <td>{{ line.required_quantity }} {{ line.unit }}</td>
+                            <td>
+                                {% if line.pallet_allocations %}
+                                <div class="labels-list">
+                                    {% for allocation in line.pallet_allocations %}
+                                    <span class="label-chip">
+                                        <strong>{{ allocation.pallet_code }}</strong>
+                                        <span>{{ allocation.quantity }} {{ line.unit }}</span>
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <span class="muted">Немає даних по палетах</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state">Для цього закритого замовлення ще немає зафіксованої історії списання.</div>
+                {% endif %}
+            </div>
+        </details>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">Поки немає жодного виконаного замовлення.</div>
+    {% endif %}
+    {% else %}
+    <h3>Фури, які вже оприбутковані на склад</h3>
+    {% if history_shipments %}
+    <div class="shipment-list">
+        {% for item in history_shipments %}
+        <details class="shipment-card" {% if loop.first %}open{% endif %}>
+            <summary>
+                <div class="shipment-summary">
+                    <div>
+                        <div class="shipment-title">{{ item.shipment.shipment_number }}</div>
+                        <div class="shipment-meta">
+                            {% if item.shipment.supplier_name %}
+                            {{ item.shipment.supplier_name }}
+                            {% else %}
+                            Постачальник не вказаний
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Дата прибуття</div>
+                        <div class="shipment-value">{{ item.shipment.arrival_date.strftime('%d.%m.%Y') }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Час прибуття</div>
+                        <div class="shipment-value">{{ item.shipment.arrival_time.strftime('%H:%M') }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Позицій у фурі</div>
+                        <div class="shipment-value">{{ item.items_count }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Статус</div>
+                        <div class="shipment-value">
+                            <span class="badge ready">На складі</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Оприбутковано</div>
+                        <div class="shipment-value">
+                            {{ item.shipment.stock_posted_at.strftime('%d.%m.%Y %H:%M') if item.shipment.stock_posted_at else '—' }}
+                        </div>
+                    </div>
+                </div>
+            </summary>
+            <div class="history-body">
+                <div class="history-meta-grid">
+                    <div class="history-meta-card">
+                        <strong>{{ item.items_count }}</strong>
+                        <span class="shipment-meta">Позицій у поставці</span>
+                    </div>
+                    <div class="history-meta-card">
+                        <strong>{{ item.actual_total }}</strong>
+                        <span class="shipment-meta">Фактична сума поставки</span>
+                    </div>
+                    <div class="history-meta-card">
+                        <strong>{{ item.shipment.stock_posted_at.strftime('%d.%m.%Y %H:%M') if item.shipment.stock_posted_at else '—' }}</strong>
+                        <span class="shipment-meta">Перенесено на склад</span>
+                    </div>
+                </div>
+
+                {% if item.lines %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>IdNr</th>
+                            <th>Сировина</th>
+                            <th>Фактична вага</th>
+                            <th>Ціна за од.</th>
+                            <th>Сума</th>
+                            <th>Labels</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for line in item.lines %}
+                        <tr>
+                            <td>{{ line.material_id }}</td>
+                            <td>{{ line.material_name }}</td>
+                            <td>{{ line.actual_quantity if line.actual_quantity is not none else line.planned_quantity }} {{ line.unit }}</td>
+                            <td>{{ line.unit_price }}</td>
+                            <td>{{ line.actual_total if line.actual_quantity is not none else line.planned_total }}</td>
+                            <td>
+                                {% if line.generated_labels %}
+                                <div class="labels-list">
+                                    {% for label in line.generated_labels %}
+                                    <span class="label-chip">
+                                        <strong>{{ label.label_code }}</strong>
+                                        <span>{{ label.quantity }} {{ line.unit }}</span>
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <span class="muted">Labels не згенеровані</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state">Для цієї фури немає позицій поставки.</div>
+                {% endif %}
+            </div>
+        </details>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">Поки немає жодної фури, оприбуткованої на склад.</div>
+    {% endif %}
+    {% endif %}
+</section>
+{% else %}
+<section class="table-wrap desktop-scroll-panel order-list-panel">
+    <div class="order-list-head">
+        <h3>Список фур у замовленнях виробництва</h3>
+        <div class="order-list-controls">
+            <button
+                id="supply-order-toggle"
+                class="order-create-button"
+                type="button"
+                aria-label="Додати нову фуру"
+                aria-controls="supply-order-form-panel"
+                aria-expanded="false"
+            >
+                +
+            </button>
+        </div>
+    </div>
+
+    <div id="supply-order-form-panel" class="production-create-sheet" hidden>
+        <p class="helper-text">Заповни інформацію по фурі, а нижче додай усі товари, які вона привезе. Для кожної позиції можна ввести або <strong>IdNr</strong>, або назву сировини.</p>
+        <form action="/orders/supply" method="post" id="supply-order-form">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="shipment_number">Номер фури</label>
+                    <input id="shipment_number" name="shipment_number" type="text" placeholder="Наприклад TRK-20260516-001">
+                </div>
+                <div class="field">
+                    <label for="supplier_name">Постачальник</label>
+                    <input id="supplier_name" name="supplier_name" type="text" placeholder="За потреби вкажіть постачальника">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="arrival_date">Дата прибуття</label>
+                    <input id="arrival_date" name="arrival_date" type="date" required>
+                </div>
+                <div class="field">
+                    <label for="arrival_time">Час прибуття</label>
+                    <input id="arrival_time" name="arrival_time" type="time" required>
+                </div>
+            </div>
+
+            <div class="field span-2">
+                <label>Що саме буде доставлено</label>
+                <div class="shipment-items-table-head">
+                    <span>IdNr</span>
+                    <span>Сировина</span>
+                    <span>Кількість</span>
+                    <span>Од.</span>
+                    <span>Ціна</span>
+                    <span>Сума</span>
+                    <span></span>
+                </div>
+                <div id="shipment-items" class="items-builder"></div>
+            </div>
+
+            <div class="actions" style="justify-content: space-between;">
+                <button class="button secondary" id="add-item-row" type="button">Додати товар у фуру</button>
+                <button class="button primary" type="submit">Зберегти фуру</button>
+            </div>
+        </form>
+    </div>
+
+    <datalist id="materials-id-list">
+        {% for material in materials_lookup %}
+        <option value="{{ material.id_nr }}">{{ material.description }}</option>
+        {% endfor %}
+    </datalist>
+    <datalist id="materials-name-list">
+        {% for material in materials_lookup %}
+        <option value="{{ material.description }}"></option>
+        {% endfor %}
+    </datalist>
+
+    <template id="shipment-item-template">
+        <div class="item-row">
+            <div class="item-row-grid">
+                <div class="shipment-item-cell">
+                    <label>IdNr</label>
+                    <input class="item-material-id" name="item_material_id" type="text" list="materials-id-list" placeholder="Наприклад 411100">
+                </div>
+                <div class="shipment-item-cell">
+                    <label>Сировина</label>
+                    <input class="item-material-name" name="item_material_name" type="text" list="materials-name-list" placeholder="Почніть вводити назву">
+                </div>
+                <div class="shipment-item-cell">
+                    <label>Кількість</label>
+                    <input class="item-quantity" name="item_quantity" type="number" min="0" step="0.01" placeholder="0">
+                </div>
+                <div class="shipment-item-cell">
+                    <label>Од.</label>
+                    <input class="item-unit readonly-field" type="text" placeholder="Підтягнеться автоматично" readonly>
+                </div>
+                <div class="shipment-item-cell">
+                    <label>Ціна</label>
+                    <input class="item-unit-price readonly-field" type="number" placeholder="0.00" readonly>
+                </div>
+                <div class="shipment-item-cell">
+                    <label>Сума позиції</label>
+                    <input class="item-total money readonly-field" type="number" placeholder="0.00" readonly>
+                </div>
+                <div class="shipment-item-cell">
+                    <label>Дія</label>
+                    <button class="ghost-button remove-item-row" type="button">×</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    {% if shipments %}
+    <div class="shipment-list">
+        {% for item in shipments %}
+        <details class="shipment-card">
+            <summary>
+                <div class="shipment-summary">
+                    <div>
+                        <div class="shipment-title">{{ item.shipment.shipment_number }}</div>
+                        <div class="shipment-meta">
+                            {% if item.shipment.supplier_name %}
+                            {{ item.shipment.supplier_name }}
+                            {% else %}
+                            Постачальник не вказаний
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Дата прибуття</div>
+                        <div class="shipment-value">{{ item.shipment.arrival_date.strftime('%d.%m.%Y') }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Час прибуття</div>
+                        <div class="shipment-value">{{ item.shipment.arrival_time.strftime('%H:%M') }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Позицій у фурі</div>
+                        <div class="shipment-value">{{ item.items_count }}</div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Статус</div>
+                        <div class="shipment-value">
+                            <span class="badge {{ item.status_kind }}">{{ item.status_label }}</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="shipment-meta">Сума поставки</div>
+                        <div class="shipment-value money">
+                            {% if item.is_stocked or item.all_verified %}
+                            {{ item.actual_total }}
+                            {% else %}
+                            {{ item.planned_total }}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </summary>
+            <div class="shipment-body">
+                <div class="shipment-actions">
+                    {% if item.shipment.status == "planned" %}
+                    <form action="/orders/supply/{{ item.shipment.id }}/arrive" method="post">
+                        <button class="button secondary" type="submit">Фура прибула</button>
+                    </form>
+                    {% endif %}
+                    {% if item.all_verified and not item.is_stocked %}
+                    <form action="/orders/supply/{{ item.shipment.id }}/stock" method="post">
+                        <button class="button primary" type="submit">Згенерувати labels і перенести на склад</button>
+                    </form>
+                    {% endif %}
+                    {% if item.is_stocked and item.shipment.stock_posted_at %}
+                    <span class="inline-meta">Перенесено на склад {{ item.shipment.stock_posted_at.strftime('%d.%m.%Y %H:%M') }}</span>
+                    {% endif %}
+                </div>
+
+                <form action="/orders/supply/{{ item.shipment.id }}/review" method="post" class="shipment-review-form" data-shipment-id="{{ item.shipment.id }}">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IdNr</th>
+                                <th>Сировина</th>
+                                <th>Планова вага</th>
+                                <th>Фактична вага</th>
+                                <th>Різниця</th>
+                                <th>Ціна за од.</th>
+                                <th>Сума</th>
+                                <th>Одиниць / labels</th>
+                                <th>Labels</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for line in item.lines %}
+                            <tr class="review-line">
+                                <td>
+                                    <strong>{{ line.material_id }}</strong>
+                                    <input type="hidden" name="line_id" value="{{ line.id }}">
+                                </td>
+                                <td>{{ line.material_name }}</td>
+                                <td>{{ line.planned_quantity }} {{ line.unit }}</td>
+                                <td>
+                                    {% if item.is_stocked %}
+                                    {{ line.actual_quantity }} {{ line.unit }}
+                                    {% else %}
+                                    <input
+                                        class="line-input actual-quantity-input"
+                                        name="actual_quantity"
+                                        type="number"
+                                        min="0"
+                                        step="0.01"
+                                        value="{{ line.actual_quantity if line.actual_quantity is not none else line.planned_quantity }}"
+                                    >
+                                    <div class="muted">{{ line.unit }}</div>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if line.difference is none %}
+                                    <span class="muted">Ще не перевірено</span>
+                                    {% elif line.difference == 0 %}
+                                    <span class="difference-good">Співпадає</span>
+                                    {% else %}
+                                    <span class="difference-bad">{{ line.difference }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="unit-price-value">{{ line.unit_price }}</span>
+                                </td>
+                                <td class="money">
+                                    <span class="actual-total-value">{{ line.actual_total if line.actual_quantity is not none else line.planned_total }}</span>
+                                </td>
+                                <td>
+                                    {% if item.is_stocked %}
+                                    {{ line.packages_count }}
+                                    {% else %}
+                                    <input
+                                        class="line-input"
+                                        name="packages_count"
+                                        type="number"
+                                        min="1"
+                                        step="1"
+                                        value="{{ line.packages_count }}"
+                                    >
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if line.generated_labels %}
+                                    <div class="labels-list">
+                                        {% for label in line.generated_labels %}
+                                        <span class="label-chip">
+                                            <strong>{{ label.label_code }}</strong>
+                                            <span>{{ label.quantity }} {{ line.unit }}</span>
+                                        </span>
+                                        {% endfor %}
+                                    </div>
+                                    {% else %}
+                                    <span class="muted">Ще не згенеровано</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    {% if not item.is_stocked %}
+                    <div class="actions" style="margin-top: 16px;">
+                        <span class="inline-meta">Планова вартість: {{ item.planned_total }}</span>
+                        <span class="inline-meta">Фактична вартість: <span class="shipment-actual-preview">{{ item.actual_total if item.actual_total else item.planned_total }}</span></span>
+                        <button class="button secondary" type="submit">Підтвердити вагу і перерахувати</button>
+                    </div>
+                    {% endif %}
+                </form>
+            </div>
+        </details>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">Поки немає жодної фури в замовленнях виробництва.</div>
+    {% endif %}
+    <script id="materials-catalog" type="application/json">{{ materials_lookup | tojson }}</script>
+    <script>
+        (() => {
+            const dataNode = document.getElementById("materials-catalog");
+            const supplyToggleButton = document.getElementById("supply-order-toggle");
+            const supplyFormPanel = document.getElementById("supply-order-form-panel");
+
+            if (supplyToggleButton && supplyFormPanel) {
+                supplyToggleButton.addEventListener("click", () => {
+                    const willOpen = supplyFormPanel.hasAttribute("hidden");
+                    supplyFormPanel.toggleAttribute("hidden");
+                    supplyToggleButton.setAttribute("aria-expanded", willOpen ? "true" : "false");
+
+                    if (willOpen) {
+                        const firstInput = supplyFormPanel.querySelector("input, select, textarea");
+                        if (firstInput) {
+                            firstInput.focus();
+                        }
+                    }
+                });
+            }
+
+            if (!dataNode) {
+                return;
+            }
+
+            const materials = JSON.parse(dataNode.textContent);
+            const byId = new Map(materials.map((item) => [String(item.id_nr), item]));
+            const byName = new Map(materials.map((item) => [String(item.description || "").trim().toLowerCase(), item]));
+            const itemsContainer = document.getElementById("shipment-items");
+            const addRowButton = document.getElementById("add-item-row");
+            const rowTemplate = document.getElementById("shipment-item-template");
+
+            if (!itemsContainer || !addRowButton || !rowTemplate) {
+                return;
+            }
+
+            const updateRowTotal = (row) => {
+                const quantity = Number(row.querySelector(".item-quantity").value || 0);
+                const unitPrice = Number(row.querySelector(".item-unit-price").value || 0);
+                row.querySelector(".item-total").value = (quantity * unitPrice).toFixed(2);
+            };
+
+            const fillRowMaterial = (row, material) => {
+                const unitField = row.querySelector(".item-unit");
+                const unitPriceField = row.querySelector(".item-unit-price");
+                const totalField = row.querySelector(".item-total");
+
+                if (!material) {
+                    unitField.value = "";
+                    unitPriceField.value = "";
+                    totalField.value = "";
+                    return;
+                }
+
+                row.querySelector(".item-material-id").value = material.id_nr;
+                row.querySelector(".item-material-name").value = material.description;
+                unitField.value = material.unit || "";
+                unitPriceField.value = Number(material.unit_price || 0).toFixed(2);
+                updateRowTotal(row);
+            };
+
+            const bindRow = (row) => {
+                const materialIdInput = row.querySelector(".item-material-id");
+                const materialNameInput = row.querySelector(".item-material-name");
+                const quantityInput = row.querySelector(".item-quantity");
+                const removeButton = row.querySelector(".remove-item-row");
+
+                materialIdInput.addEventListener("input", () => {
+                    fillRowMaterial(row, byId.get(materialIdInput.value.trim()));
+                });
+
+                materialNameInput.addEventListener("input", () => {
+                    fillRowMaterial(row, byName.get(materialNameInput.value.trim().toLowerCase()));
+                });
+
+                quantityInput.addEventListener("input", () => {
+                    updateRowTotal(row);
+                });
+
+                removeButton.addEventListener("click", () => {
+                    if (itemsContainer.children.length > 1) {
+                        row.remove();
+                    } else {
+                        row.querySelectorAll("input").forEach((input) => {
+                            input.value = "";
+                        });
+                    }
+                });
+            };
+
+            const addRow = () => {
+                const row = rowTemplate.content.firstElementChild.cloneNode(true);
+                itemsContainer.appendChild(row);
+                bindRow(row);
+            };
+
+            document.querySelectorAll(".shipment-review-form").forEach((form) => {
+                const updateShipmentPreview = () => {
+                    let shipmentTotal = 0;
+                    form.querySelectorAll(".review-line").forEach((line) => {
+                        const quantityInput = line.querySelector(".actual-quantity-input");
+                        const unitPriceNode = line.querySelector(".unit-price-value");
+                        const totalNode = line.querySelector(".actual-total-value");
+
+                        if (!quantityInput || !unitPriceNode || !totalNode) {
+                            return;
+                        }
+
+                        const quantity = Number(quantityInput.value || 0);
+                        const unitPrice = Number(unitPriceNode.textContent || 0);
+                        const lineTotal = (quantity * unitPrice).toFixed(2);
+                        totalNode.textContent = lineTotal;
+                        shipmentTotal += Number(lineTotal);
+                    });
+
+                    const preview = form.querySelector(".shipment-actual-preview");
+                    if (preview) {
+                        preview.textContent = shipmentTotal.toFixed(2);
+                    }
+                };
+
+                form.querySelectorAll(".actual-quantity-input").forEach((input) => {
+                    input.addEventListener("input", updateShipmentPreview);
+                });
+
+                updateShipmentPreview();
+            });
+
+            addRowButton.addEventListener("click", addRow);
+            addRow();
+        })();
+    </script>
+{% endif %}
+{% endblock %}

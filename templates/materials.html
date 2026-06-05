@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} · Сировина{% endblock %}
+
+{% block content %}
+<div class="section-head">
+    <span class="eyebrow">Сировина</span>
+    <h2>Довідник матеріалів і ціна за одиницю.</h2>
+    <p>Цей розділ потрібен для підтримки актуальної ціни по кожній позиції сировини. Залишок береться зі складських надходжень палет.</p>
+</div>
+
+<section class="two-column">
+    <div class="panel desktop-sticky">
+        <h3>Додати нову сировину</h3>
+        <form action="/materials" method="post">
+            <div class="field">
+                <label for="material_id">Код сировини</label>
+                <input id="material_id" name="material_id" type="number" placeholder="Можна не заповнювати для нового запису">
+            </div>
+            <div class="field">
+                <label for="description">Назва</label>
+                <input id="description" name="description" type="text" placeholder="Назва сировини" required>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="unit">Одиниця</label>
+                    <input id="unit" name="unit" type="text" placeholder="кг, л, шт">
+                </div>
+                <div class="field">
+                    <label for="unit_price">Ціна за одиницю</label>
+                    <input id="unit_price" name="unit_price" type="number" min="0" step="0.01" placeholder="0.00" required>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="button primary" type="submit">Зберегти сировину</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-wrap desktop-scroll-panel">
+        <h3>Поточний довідник</h3>
+        <p class="muted" style="margin: 0 0 18px;">Поля <strong>Одиниця</strong> та <strong>Ціна</strong> можна змінювати прямо в рядку таблиці.</p>
+        {% if materials %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Код</th>
+                    <th>Назва</th>
+                    <th>Одиниця</th>
+                    <th>Ціна</th>
+                    <th>Залишок</th>
+                    <th>Дія</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for material in materials %}
+                <tr>
+                    <td>
+                        <strong>{{ material.id_nr }}</strong>
+                        <input form="material-form-{{ material.id_nr }}" type="hidden" name="material_id" value="{{ material.id_nr }}">
+                        <input form="material-form-{{ material.id_nr }}" type="hidden" name="description" value="{{ material.description }}">
+                    </td>
+                    <td>{{ material.description }}</td>
+                    <td>
+                        <input
+                            form="material-form-{{ material.id_nr }}"
+                            class="table-input"
+                            name="unit"
+                            type="text"
+                            value="{{ '' if material.unit == '-' else material.unit }}"
+                            placeholder="кг, л, шт"
+                        >
+                    </td>
+                    <td>
+                        <input
+                            form="material-form-{{ material.id_nr }}"
+                            class="table-input"
+                            name="unit_price"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            value="{{ '%.2f'|format(material.unit_price) }}"
+                        >
+                    </td>
+                    <td>{{ material.stock }}</td>
+                    <td>
+                        <button form="material-form-{{ material.id_nr }}" class="button secondary table-button" type="submit">
+                            Зберегти
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div style="display: none;">
+            {% for material in materials %}
+            <form id="material-form-{{ material.id_nr }}" action="/materials" method="post"></form>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">Довідник сировини порожній. Додайте першу позицію через форму зліва.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

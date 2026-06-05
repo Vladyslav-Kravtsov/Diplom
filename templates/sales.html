@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} · Продажі{% endblock %}
+
+{% block content %}
+<style>
+    .sales-helper {
+        margin: -4px 0 14px;
+        color: var(--muted);
+        font-size: 0.92rem;
+    }
+
+    .sales-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .sales-status.in-stock {
+        color: var(--success-text);
+        background: var(--success-bg);
+    }
+
+    .sales-status.empty {
+        color: var(--danger-text);
+        background: var(--danger-bg);
+    }
+
+    .sale-action-wrap {
+        display: grid;
+        gap: 8px;
+        justify-items: end;
+    }
+
+    .sale-inline-form {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .sale-inline-form[hidden] {
+        display: none !important;
+    }
+
+    .sale-inline-form input {
+        width: 110px;
+    }
+
+    @media (max-width: 880px) {
+        .sale-action-wrap,
+        .sale-inline-form {
+            justify-items: stretch;
+            justify-content: stretch;
+        }
+
+        .sale-inline-form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .sale-inline-form input,
+        .sale-inline-form button {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="section-head">
+    <span class="eyebrow">Продажі</span>
+    <h2>Готовий товар у наявності та продаж пакетів.</h2>
+    <p>Після закриття виробничого замовлення товар автоматично оприбутковується сюди як готова продукція. Звідси можна зафіксувати продаж і зменшити залишок по товару.</p>
+</div>
+
+<section class="table-wrap">
+    <h3>Список товарів</h3>
+    <p class="sales-helper">Кнопка <strong>Продаж</strong> відкриває поле для введення кількості пакетів прямо в рядку товару.</p>
+
+    {% if products %}
+    <table>
+        <thead>
+            <tr>
+                <th>Код</th>
+                <th>Товар</th>
+                <th>Ціна за пак.</th>
+                <th>В наявності</th>
+                <th>Стан</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.product_code }}</td>
+                <td>
+                    <strong>{{ product.name }}</strong>
+                </td>
+                <td>{{ '%.2f'|format(product.unit_price) }}</td>
+                <td>{{ product.stock_packages_label }} пак.</td>
+                <td>
+                    <span class="sales-status {% if product.can_sell %}in-stock{% else %}empty{% endif %}">
+                        {% if product.can_sell %}
+                        Є в наявності
+                        {% else %}
+                        Немає в наявності
+                        {% endif %}
+                    </span>
+                </td>
+                <td>
+                    <div class="sale-action-wrap">
+                        <button
+                            type="button"
+                            class="button secondary sale-toggle-button"
+                            data-product-id="{{ product.id }}"
+                            {% if not product.can_sell %}disabled{% endif %}
+                        >
+                            Продаж
+                        </button>
+
+                        <form
+                            action="/sales"
+                            method="post"
+                            class="sale-inline-form"
+                            data-sale-form="{{ product.id }}"
+                            {% if open_sale_product_id != product.id %}hidden{% endif %}
+                        >
+                            <input type="hidden" name="product_id" value="{{ product.id }}">
+                            <input
+                                type="number"
+                                name="quantity"
+                                min="1"
+                                step="1"
+                                max="{{ product.stock_packages|int }}"
+                                inputmode="numeric"
+                                placeholder="Пакети"
+                                required
+                            >
+                            <button class="button primary" type="submit">Підтвердити</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">Каталог товарів порожній. Спочатку підтягніть або створіть товари в розділі "Товар".</div>
+    {% endif %}
+</section>
+
+<script>
+    (() => {
+        document.querySelectorAll(".sale-toggle-button").forEach((button) => {
+            button.addEventListener("click", () => {
+                const productId = button.dataset.productId;
+                const form = document.querySelector(`[data-sale-form="${productId}"]`);
+                if (!form) {
+                    return;
+                }
+
+                const isOpening = form.hasAttribute("hidden");
+                document.querySelectorAll(".sale-inline-form").forEach((otherForm) => {
+                    otherForm.setAttribute("hidden", "");
+                });
+
+                if (isOpening) {
+                    form.removeAttribute("hidden");
+                    const input = form.querySelector("input[name='quantity']");
+                    if (input) {
+                        input.focus();
+                    }
+                }
+            });
+        });
+    })();
+</script>
+{% endblock %}

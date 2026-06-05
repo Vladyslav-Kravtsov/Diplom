@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} · Меню{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="eyebrow">Стартовий екран</span>
+    <h2>Оберіть розділ, з якого починається робота зі складом і замовленнями.</h2>
+    <p>Початкове меню веде до шести окремих підсистем: замовлення, оперативний склад, довідник сировини, каталог товарів із рецептурами, продажі готової продукції та модуль прогнозування.</p>
+
+    <div class="stats-grid">
+        <div class="metric">
+            <span class="metric-kicker">Замовлення</span>
+            <strong>{{ metrics.orders_total }}</strong>
+            <span class="muted">відкритих до виробництва</span>
+        </div>
+        <div class="metric">
+            <span class="metric-kicker">Товари</span>
+            <strong>{{ metrics.products_total }}</strong>
+            <span class="muted">позицій у каталозі</span>
+        </div>
+        <div class="metric">
+            <span class="metric-kicker">Сировина</span>
+            <strong>{{ metrics.materials_total }}</strong>
+            <span class="muted">найменувань у довіднику</span>
+        </div>
+        <div class="metric">
+            <span class="metric-kicker">В наявності</span>
+            <strong>{{ metrics.materials_available }}</strong>
+            <span class="muted">матеріалів доступно на складі</span>
+        </div>
+        <div class="metric">
+            <span class="metric-kicker">Оцінка складу</span>
+            <strong>{{ metrics.inventory_value }}</strong>
+            <span class="muted">загальна вартість запасу</span>
+        </div>
+    </div>
+</section>
+
+<section class="panel" style="margin-top: 18px;">
+        <h3>Матеріали з найменшим залишком</h3>
+        {% if low_stock %}
+        <div class="list">
+            {% for material in low_stock %}
+            <div class="list-item">
+                <div>
+                    <strong>{{ material.description }}</strong>
+                    <div class="muted">Код {{ material.id_nr }} · {{ material.unit or 'одиниця не задана' }}</div>
+                </div>
+                <div>
+                    <div>{{ material.stock or 0 }}</div>
+                    <div class="muted">залишок</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">Довідник порожній. Сировину можна заповнити на окремій сторінці.</div>
+        {% endif %}
+</section>
+{% endblock %}

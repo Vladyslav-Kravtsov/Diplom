@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} · Виробниче замовлення{% endblock %}
+
+{% block content %}
+<style>
+    .detail-shell {
+        display: grid;
+        gap: 14px;
+    }
+
+    .detail-intro-copy {
+        display: grid;
+        gap: 10px;
+        max-width: 1120px;
+    }
+
+    .detail-intro-copy p {
+        margin: 0;
+    }
+
+    .detail-intro-main {
+        color: var(--ink);
+        font-size: 1.02rem;
+        line-height: 1.55;
+    }
+
+    .detail-intro-secondary {
+        color: var(--muted);
+        line-height: 1.55;
+    }
+
+    .writeoff-panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .allocation-list {
+        display: grid;
+        gap: 6px;
+    }
+
+    .allocation-chip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 9px;
+        border-radius: 12px;
+        background: rgba(28, 92, 109, 0.08);
+    }
+
+    .allocation-chip-input {
+        width: 96px;
+    }
+
+    .allocation-shortage {
+        color: var(--danger-text);
+        font-weight: 600;
+    }
+
+    .allocation-ok {
+        color: var(--success-text);
+        font-weight: 600;
+    }
+
+    .inline-form {
+        display: grid;
+        gap: 12px;
+    }
+
+    .inline-form .field {
+        margin-bottom: 0;
+    }
+
+    .writeoff-footer {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .writeoff-produced-field {
+        max-width: 320px;
+    }
+
+    .writeoff-input {
+        min-width: 120px;
+    }
+
+    .formula-note {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.35;
+    }
+
+    @media (min-width: 1100px) {
+        .detail-writeoff-table {
+            max-height: calc(100vh - 330px);
+        }
+    }
+</style>
+
+<div class="section-head">
+    <span class="eyebrow">Виробниче замовлення</span>
+    <h2>{{ order.order_number }}</h2>
+    <div class="detail-intro-copy">
+        <p class="detail-intro-main">
+            Клієнт: <strong>{{ order.customer_name }}</strong> ·
+            Товар: <strong>{{ order.product_name }}</strong> ·
+            Планова кількість: <strong>{{ order.quantity }}</strong> ·
+            Дедлайн: <strong>{{ order.due_date.strftime('%d.%m.%Y') if order.due_date else 'Не задано' }}</strong> ·
+            Статус:
+            <span class="badge {% if order.status == 'Нове' %}new{% elif order.status == 'У роботі' %}progress{% else %}ready{% endif %}">
+                {{ order.status }}
+            </span>
+        </p>
+        <p class="detail-intro-secondary">
+            {% if product %}
+            Фасування: {{ product_pack_weight_label }} ·
+            {% endif %}
+            {% if plan.units_per_batch %}
+            Пакетів з однієї партії рецепта: {{ plan.units_per_batch }} ·
+            {% endif %}
+            Тут видно автоматичний підбір палет по кожному інгредієнту рецепта і фактичні ваги, які підуть у списання.
+            {% if order.closed_at %}
+            Замовлення закрито: {{ order.closed_at.strftime('%d.%m.%Y %H:%M') }} · Фактично виготовлено: {{ produced_packages }}
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<div style="margin-bottom: 18px;">
+    <a href="/orders/production" class="nav-link" style="display: inline-flex;">Повернутися до списку замовлень</a>
+</div>
+
+<section class="detail-shell" id="product-order-{{ order.id }}">
+    <div class="panel">
+        <div class="writeoff-panel-head">
+            <h3>Списання сировини</h3>
+        </div>
+
+        {% if order.closed_at %}
+        <div class="metric-card" style="margin-bottom: 18px;">
+            <span class="metric-label">Фактично виготовлено</span>
+            <strong>{{ produced_packages }}</strong>
+            <span class="muted">Списання вже зафіксоване, нижче показано фактичні палети та кількості.</span>
+        </div>
+        {% else %}
+        <form action="/orders/production/{{ order.id }}" method="get" class="inline-form">
+        {% endif %}
+
+        {% if plan.error %}
+        <div class="empty-state">{{ plan.error }}</div>
+        {% else %}
+        <div class="table-wrap desktop-scroll-panel detail-writeoff-table" style="padding: 0;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>IdNr</th>
+                        <th>Інгредієнт</th>
+                        <th>До списання</th>
+                        <th>Підібрані палети</th>
+                        <th>Залишок після списання</th>
+                        <th>Стан</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for line in plan.recipe_lines %}
+                    <tr>
+                        <td>{{ line.material_id or '—' }}</td>
+                        <td>{{ line.material_name }}</td>
+                        <td>
+                            {% if order.closed_at %}
+                            {{ line.required_quantity }} {{ line.unit }}
+                            {% else %}
+                            <span class="formula-note">
+                                За рецептом: {{ line.recipe_quantity }} {{ line.unit }}<br>
+                                Фактично по палетах: {{ line.writeoff_quantity }} {{ line.unit }}
+                                {% if line.variance_quantity > 0 %}
+                                <br>Більше за рецепт на {{ line.variance_quantity }} {{ line.unit }}
+                                {% elif line.variance_quantity < 0 %}
+                                <br>Менше за рецепт на {{ line.variance_abs }} {{ line.unit }}
+                                {% endif %}
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if line.pallet_allocations %}
+                            <div class="allocation-list">
+                                {% for allocation in line.pallet_allocations %}
+                                <div class="allocation-chip">
+                                    <strong>{{ allocation.pallet_code }}</strong>
+                                    {% if order.closed_at %}
+                                    <span>{{ allocation.quantity }} {{ line.unit }}</span>
+                                    {% else %}
+                                    <input
+                                        class="allocation-chip-input"
+                                        name="writeoff_pallet_{{ line.recipe_item_id }}_{{ allocation.pallet_id }}"
+                                        type="number"
+                                        min="0"
+                                        step="0.01"
+                                        value="{{ allocation.quantity }}"
+                                    >
+                                    <span class="formula-note" style="margin-top: 0;">
+                                        Доступно: {{ allocation.available_quantity }} {{ line.unit }}
+                                        {% if allocation.is_manual_override %}
+                                        <br>Авто: {{ allocation.base_quantity }} {{ line.unit }}
+                                        {% endif %}
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <span class="muted">Палети не підібрані</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ line.remaining_after_writeoff }} {{ line.unit }}</td>
+                        <td>
+                            {% if line.shortage > 0 %}
+                            <span class="allocation-shortage">Не вистачає {{ line.shortage }} {{ line.unit }}</span>
+                            {% elif not line.has_material_link %}
+                            <span class="allocation-shortage">Інгредієнт не прив'язаний до сировини</span>
+                            {% elif line.is_manual_override or line.variance_quantity != 0 %}
+                            <span class="allocation-ok">Списання скориговано</span>
+                            {% else %}
+                            <span class="allocation-ok">Готово до списання</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if not order.closed_at %}
+        <div class="writeoff-footer">
+            <div class="field writeoff-produced-field">
+                <label for="produced_packages">Кількість виготовлених пакетів</label>
+                <input
+                    id="produced_packages"
+                    name="produced_packages"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    value="{{ produced_packages }}"
+                    required
+                >
+                <span class="formula-note">Автоматичне списання підставляється з рецепта, але фактичні ваги нижче можна вручну скоригувати перед закриттям замовлення.</span>
+            </div>
+
+            <div class="actions" style="justify-content: space-between;">
+                {% if plan.has_shortages %}
+                <span class="inline-meta">Є дефіцит по рецепту, замовлення не можна закрити</span>
+                {% else %}
+                <span class="inline-meta">Усі інгредієнти підібрані, можна списувати</span>
+                {% endif %}
+
+                <div class="actions">
+                    <button class="button secondary" type="submit">Оновити підбір палет</button>
+                    {% if plan.can_close %}
+                    <button
+                        class="button primary"
+                        type="submit"
+                        formaction="/orders/production/{{ order.id }}/close"
+                        formmethod="post"
+                    >
+                        Закрити замовлення і списати сировину
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        </form>
+        {% endif %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

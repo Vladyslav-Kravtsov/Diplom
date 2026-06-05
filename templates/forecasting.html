@@ -1,0 +1,477 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} · Прогнозування{% endblock %}
+
+{% block content %}
+<style>
+    .forecast-tabs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .forecast-tab {
+        display: block;
+        padding: 16px 18px;
+        border-radius: 20px;
+        background: rgba(255, 253, 248, 0.88);
+        border: 1px solid rgba(126, 59, 30, 0.12);
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .forecast-tab:hover {
+        transform: translateY(-1px);
+    }
+
+    .forecast-tab.active {
+        border-color: rgba(28, 92, 109, 0.28);
+        background: linear-gradient(180deg, rgba(219, 232, 239, 0.7) 0%, rgba(255, 253, 248, 0.95) 100%);
+    }
+
+    .forecast-tab h3 {
+        margin: 8px 0 6px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.08rem;
+    }
+
+    .forecast-tab p,
+    .forecast-tab span {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .inline-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(28, 92, 109, 0.08);
+        color: var(--accent);
+        font-size: 0.8rem;
+    }
+
+    .horizon-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .horizon-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(126, 59, 30, 0.12);
+        background: rgba(255, 253, 248, 0.88);
+        color: var(--muted);
+        box-shadow: var(--shadow);
+    }
+
+    .horizon-pill.active {
+        color: var(--ink);
+        border-color: rgba(28, 92, 109, 0.28);
+        background: rgba(219, 232, 239, 0.78);
+    }
+
+    .forecast-assumptions {
+        margin-top: 14px;
+    }
+
+    .sales-panels {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 24px;
+    }
+
+    .sales-ranking-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .sales-ranking-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(248, 242, 232, 0.72);
+        border: 1px solid rgba(126, 59, 30, 0.08);
+    }
+
+    .sales-ranking-item strong,
+    .sales-dynamics-head h3 {
+        font-family: "Space Grotesk", sans-serif;
+    }
+
+    .sales-ranking-item .muted,
+    .sales-ranking-item small {
+        display: block;
+    }
+
+    .sales-dynamics-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: end;
+        margin-bottom: 18px;
+    }
+
+    .sales-picker {
+        display: grid;
+        gap: 8px;
+        min-width: min(320px, 100%);
+    }
+
+    .sales-picker form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .sales-picker select {
+        min-width: 240px;
+        flex: 1 1 240px;
+    }
+
+    .sales-dynamics-chart {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .sales-dynamics-row {
+        display: grid;
+        grid-template-columns: 62px minmax(140px, 1fr) 88px 96px;
+        gap: 12px;
+        align-items: center;
+        font-size: 0.92rem;
+    }
+
+    .sales-dynamics-track {
+        height: 12px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(28, 92, 109, 0.08);
+    }
+
+    .sales-dynamics-bar {
+        height: 100%;
+        min-width: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(200, 100, 59, 0.86), rgba(28, 92, 109, 0.82));
+    }
+
+    .sales-dynamics-value {
+        text-align: right;
+        font-weight: 600;
+    }
+
+    @media (min-width: 980px) {
+        .sales-panels {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1100px) {
+        .forecast-table-panel {
+            max-height: calc(100vh - 310px);
+        }
+    }
+
+    @media (max-width: 720px) {
+        .sales-dynamics-row {
+            grid-template-columns: 58px minmax(0, 1fr) 72px;
+        }
+
+        .sales-dynamics-row .muted:last-child {
+            grid-column: 2 / span 2;
+            text-align: right;
+        }
+    }
+</style>
+
+<div class="section-head">
+    <span class="eyebrow">Прогнозування та статистика</span>
+    <h2>План закупівель і продажів на {{ horizon_days }} днів.</h2>
+    <p>Модуль зводить в одному місці поточний склад, відкриті замовлення, очікувані фури і фактичні продажі готової продукції. Це робочий дашборд для щоденних рішень, а не складна статистична модель.</p>
+</div>
+
+<section class="forecast-tabs">
+    {% for item in forecasting_tabs %}
+    <a href="{{ item.href }}" class="forecast-tab {% if item.active %}active{% endif %}">
+        <span class="inline-meta">Підмодуль</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.subtitle }}</p>
+    </a>
+    {% endfor %}
+</section>
+
+<div class="horizon-pills">
+    {% for item in horizon_options %}
+    <a href="{{ item.href }}" class="horizon-pill {% if item.active %}active{% endif %}">
+        {{ item.days }} днів
+    </a>
+    {% endfor %}
+</div>
+
+{% if forecast_mode == "purchases" %}
+<section class="stats-grid" style="margin-bottom: 24px;">
+    <div class="metric-card">
+        <span class="metric-label">Позицій до закупівлі</span>
+        <strong>{{ purchase_forecast.summary.materials_to_buy }}</strong>
+        <span class="muted">Матеріалів із нестачею</span>
+    </div>
+    <div class="metric-card">
+        <span class="metric-label">Сумарна кількість</span>
+        <strong>{{ purchase_forecast.summary.total_purchase_quantity }}</strong>
+        <span class="muted">Орієнтир для закупівлі</span>
+    </div>
+    <div class="metric-card">
+        <span class="metric-label">Орієнтовна сума</span>
+        <strong>{{ purchase_forecast.summary.total_purchase_value }}</strong>
+        <span class="muted">За поточними цінами сировини</span>
+    </div>
+    <div class="metric-card">
+        <span class="metric-label">План замовлень</span>
+        <strong>{{ material_forecast.included_orders_count }}</strong>
+        <span class="muted">Замовлень включено в прогноз</span>
+    </div>
+</section>
+
+<section class="table-wrap desktop-scroll-panel forecast-table-panel">
+    <h3>Рекомендації на закупівлю</h3>
+    {% if purchase_forecast.rows %}
+    <table>
+        <thead>
+            <tr>
+                <th>Сировина</th>
+                <th>Покриття зараз</th>
+                <th>Треба купити</th>
+                <th>Орієнтовна сума</th>
+                <th>Очікувані фури</th>
+                <th>Під замовлення</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in purchase_forecast.rows %}
+            <tr>
+                <td>
+                    <strong>{{ row.material_name }}</strong>
+                    <span class="muted">IdNr {{ row.material_id }} · {{ row.unit }}</span>
+                </td>
+                <td>{{ (row.stock_quantity + row.incoming_quantity) | round(2) }} {{ row.unit }}</td>
+                <td>{{ row.recommended_purchase_quantity }} {{ row.unit }}</td>
+                <td>{{ row.recommended_purchase_cost }}</td>
+                <td><span class="muted">{{ row.shipments_preview }}</span></td>
+                <td>
+                    <span class="muted">{{ row.orders_preview }}</span>
+                    {% if row.earliest_due_date %}
+                    <span class="muted">Найраніше: {{ row.earliest_due_date.strftime('%d.%m.%Y') }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">На вибраному горизонті поточний склад і очікувані фури покривають план, додаткові закупівлі не потрібні.</div>
+    {% endif %}
+</section>
+
+{% else %}
+<section class="stats-grid" style="margin-bottom: 24px;">
+    <div class="metric-card">
+        <span class="metric-label">Товарів із продажами</span>
+        <strong>{{ sales_forecast.summary.products_with_sales }}</strong>
+        <span class="muted">За останні {{ horizon_days }} днів</span>
+    </div>
+    <div class="metric-card">
+        <span class="metric-label">Продано пакетів</span>
+        <strong>{{ sales_forecast.summary.total_sold_quantity }}</strong>
+        <span class="muted">Сумарно по всіх товарах</span>
+    </div>
+    <div class="metric-card">
+        <span class="metric-label">Сума продажів</span>
+        <strong>{{ sales_forecast.summary.total_sales_value }}</strong>
+        <span class="muted">За зафіксованими продажами</span>
+    </div>
+    <div class="metric-card">
+        <span class="metric-label">Без продажів</span>
+        <strong>{{ sales_forecast.summary.products_without_sales }}</strong>
+        <span class="muted">Товарів без руху </span>
+    </div>
+</section>
+
+<section class="sales-panels">
+    <div class="panel">
+        <h3>Найкраще продаються</h3>
+        {% if sales_forecast.summary.products_with_sales > 0 %}
+        <div class="sales-ranking-list">
+            {% for row in sales_forecast.best_rows %}
+            <div class="sales-ranking-item">
+                <div>
+                    <strong>{{ loop.index }}. {{ row.product_name }}</strong>
+                    <span class="muted">{{ row.sold_quantity_label }} пак. · сума {{ row.sold_value_label }}</span>
+                    <small class="muted">Середньо {{ row.avg_daily_sales_label }} пак./день</small>
+                </div>
+                <span class="badge ok">{{ row.status_label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">Поки що немає жодного зафіксованого продажу.</div>
+        {% endif %}
+    </div>
+
+    <div class="panel">
+        <h3>Найслабший попит</h3>
+        {% if sales_forecast.worst_rows %}
+        <div class="sales-ranking-list">
+            {% for row in sales_forecast.worst_rows %}
+            <div class="sales-ranking-item">
+                <div>
+                    <strong>{{ row.product_name }}</strong>
+                    <span class="muted">{{ row.sold_quantity_label }} пак. · сума {{ row.sold_value_label }}</span>
+                    <small class="muted">У наявності зараз {{ row.stock_packages_label }} пак.</small>
+                </div>
+                <span class="badge {{ row.status_kind }}">{{ row.status_label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">Ще немає товарів для порівняння попиту.</div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="panel" style="margin-bottom: 24px;">
+    <div class="sales-dynamics-head">
+        <div>
+            <h3>Динаміка продажів по товару</h3>
+            <p>Вибери товар і подивись, як змінювалися продажі по днях на {{ horizon_days }} днів.</p>
+        </div>
+        <div class="sales-picker">
+            <label for="sales-product-id">Товар</label>
+            {% if sales_forecast.product_options %}
+            <form method="get">
+                <input type="hidden" name="mode" value="sales">
+                <input type="hidden" name="horizon_days" value="{{ horizon_days }}">
+                <select id="sales-product-id" name="sales_product_id">
+                    {% for option in sales_forecast.product_options %}
+                    <option value="{{ option.id }}" {% if option.id == sales_forecast.selected_product_id %}selected{% endif %}>
+                        {{ option.name }} · {{ option.sold_quantity_label }} пак.
+                    </option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Показати</button>
+            </form>
+            {% else %}
+            <div class="muted">У каталозі ще немає товарів для аналізу.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if sales_forecast.selected_product %}
+    <div class="stats-grid" style="margin-top: 0;">
+        <div class="metric-card">
+            <span class="metric-label">Обраний товар</span>
+            <strong>{{ sales_forecast.selected_product.product_name }}</strong>
+            <span class="muted">Артикул {{ sales_forecast.selected_product.product_code or '—' }}</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Продано за період</span>
+            <strong>{{ sales_forecast.selected_product.sold_quantity_label }} пак.</strong>
+            <span class="muted">Сума {{ sales_forecast.selected_product.sold_value_label }}</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Середньо за день</span>
+            <strong>{{ sales_forecast.selected_product.avg_daily_sales_label }} пак.</strong>
+            <span class="muted">На {{ horizon_days }} днів</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Залишок зараз</span>
+            <strong>{{ sales_forecast.selected_product.stock_packages_label }} пак.</strong>
+            <span class="muted">Останній продаж: {{ sales_forecast.selected_product.last_sale_at_label }}</span>
+        </div>
+    </div>
+
+    <div class="sales-dynamics-chart">
+        {% for point in sales_forecast.dynamics %}
+        <div class="sales-dynamics-row">
+            <div>{{ point.date_label }}</div>
+            <div class="sales-dynamics-track">
+                <div class="sales-dynamics-bar" style="width: {{ point.bar_width }}%;"></div>
+            </div>
+            <div class="sales-dynamics-value">{{ point.quantity_label }} пак.</div>
+            <div class="muted" style="text-align: right;">{{ point.value_label }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">У каталозі поки що немає товарів для побудови динаміки продажів.</div>
+    {% endif %}
+</section>
+
+<section class="table-wrap desktop-scroll-panel forecast-table-panel">
+    <h3>Зведення продажів по всіх товарах</h3>
+    {% if sales_forecast.rows %}
+    <table>
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Продано</th>
+                <th>Сума</th>
+                <th>Середньо/день</th>
+                <th>У наявності</th>
+                <th>Останній продаж</th>
+                <th>Стан</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in sales_forecast.rows %}
+            <tr>
+                <td>
+                    <strong>{{ row.product_name }}</strong>
+                    <span class="muted">Код {{ row.product_code or '—' }} · ціна {{ row.unit_price_label }}</span>
+                </td>
+                <td>{{ row.sold_quantity_label }} пак.</td>
+                <td>{{ row.sold_value_label }}</td>
+                <td>{{ row.avg_daily_sales_label }} пак.</td>
+                <td>{{ row.stock_packages_label }} пак.</td>
+                <td>{{ row.last_sale_at_label }}</td>
+                <td><span class="badge {{ row.status_kind }}">{{ row.status_label }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">Каталог товарів поки що порожній, тому продажі показати неможливо.</div>
+    {% endif %}
+</section>
+{% endif %}
+
+{% if material_forecast.issues %}
+<section class="panel forecast-assumptions">
+    <h3>Технічні зауваження</h3>
+    <div class="list">
+        {% for issue in material_forecast.issues[:8] %}
+        <div class="list-item">
+            <div>{{ issue }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% if material_forecast.issues | length > 8 %}
+    <div class="muted" style="margin-top: 12px;">Ще {{ material_forecast.issues | length - 8 }} зауважень залишились поза скороченим списком.</div>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}
